@@ -23,12 +23,12 @@
   <table>
     <tr>
       <td align="center" width="50%">
-  <img src="https://github.com/MarcosPALinces/ComposeStore-Kit-Preview/tree/main/assets/imagesImage_6zs5hv6zs5hv6zs5 (1).jpg" alt="ComposeStore Home Screen on Samsung Galaxy S25" width="100%" style="border-radius: 16px;" />
-  <br />
-  <sub><b>Home Screen & Dynamic Catalog (Dark M3)</b></sub>
-</td>
+        <img src="https://raw.githubusercontent.com/MarcosPALinces/ComposeStore-Kit-Preview/main/assets/images/Image_6zs5hv6zs5hv6zs5%20(1).jpg" alt="ComposeStore Home Screen on Samsung Galaxy S25" width="100%" style="border-radius: 16px;" />
+        <br />
+        <sub><b>Home Screen & Dynamic Catalog (Dark M3)</b></sub>
+      </td>
       <td align="center" width="50%">
-        <img src="./assets/images/mockup_campaigns_dark.png" alt="ComposeStore Campaigns & News on Samsung Galaxy S25" width="100%" style="border-radius: 16px;" />
+        <img src="https://raw.githubusercontent.com/MarcosPALinces/ComposeStore-Kit-Preview/main/assets/images/Image_6zs5hv6zs5hv6zs5%20(2).jpg" alt="ComposeStore Campaigns & News on Samsung Galaxy S25" width="100%" style="border-radius: 16px;" />
         <br />
         <sub><b>Campaigns, Banners & Product Listing</b></sub>
       </td>

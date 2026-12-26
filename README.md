@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/images/pilgrim-logo.png" alt="Pilgrim Official Icon" width="76" />
+<img src="assets/images/pilgrim-studio.svg" alt="Pilgrim Official Icon" width="76" />
 
 # Pilgrim — App Estúdio `(PT-BR)` • Pilgrim — App Studio `(EN)`
 ### **Native Android E-Commerce Platform • Kotlin 2.0+ • Jetpack Compose M3 • Offline-First**

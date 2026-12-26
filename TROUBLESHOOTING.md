@@ -8,7 +8,7 @@
 
 ## Overview
 
-This guide covers common problems that may occur when opening, building, or customizing ComposeCommerce Starter.
+This guide covers common problems that may occur when opening, building, or customizing **Pilgrim - App Studio**.
 
 Always test the original purchased package before assuming that a problem was caused by the starter.
 
@@ -289,7 +289,7 @@ When requesting support, provide:
 
 ## Visão Geral
 
-Este guia cobre problemas comuns ao abrir, compilar ou customizar o ComposeCommerce Starter.
+Este guia cobre problemas comuns ao abrir, compilar ou customizar o **Pilgrim - App Estúdio**.
 
 Sempre teste primeiro o pacote original adquirido antes de concluir que o problema está no starter.
 

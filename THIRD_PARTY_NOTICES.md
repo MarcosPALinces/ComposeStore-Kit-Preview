@@ -8,7 +8,7 @@
 
 ## Overview
 
-ComposeCommerce Starter uses third-party open-source libraries and Android platform components.
+**Pilgrim - App Studio** uses third-party open-source libraries and Android platform components.
 
 Those components remain subject to their own copyright notices, licenses, and terms.
 
@@ -34,7 +34,7 @@ Additional transitive dependencies may also be included by the build system.
 
 ## License Responsibility
 
-The commercial license for ComposeCommerce Starter applies only to the original source code and assets distributed by the seller.
+The commercial license for **Pilgrim - App Studio** applies only to the original source code and assets distributed by the author.
 
 It does not replace, modify, or override the licenses of third-party libraries.
 
@@ -93,7 +93,7 @@ The starter may describe or be extended with services such as:
 - ERP systems
 - External REST APIs
 
-These services are not licensed through the ComposeCommerce Starter purchase.
+These services are not licensed through the **Pilgrim - App Studio** distribution.
 
 The buyer must create the required accounts and accept the applicable terms of each provider.
 
@@ -124,7 +124,7 @@ The buyer remains responsible for compliance with third-party licenses and appli
 
 ## Visão Geral
 
-O ComposeCommerce Starter utiliza bibliotecas open source e componentes da plataforma Android fornecidos por terceiros.
+O **Pilgrim - App Estúdio** utiliza bibliotecas open source e componentes da plataforma Android fornecidos por terceiros.
 
 Esses componentes permanecem sujeitos aos seus próprios direitos autorais, licenças e termos.
 
@@ -150,7 +150,7 @@ Também podem existir dependências transitivas incluídas automaticamente pelo 
 
 ## Responsabilidade sobre Licenças
 
-A licença comercial do ComposeCommerce Starter aplica-se somente ao código original e aos assets distribuídos pelo vendedor.
+A licença comercial do **Pilgrim - App Estúdio** aplica-se somente ao código original e aos assets distribuídos pelo autor.
 
 Ela não substitui nem altera licenças de bibliotecas de terceiros.
 
@@ -209,7 +209,7 @@ O starter pode citar ou futuramente integrar serviços como:
 - ERP
 - APIs REST externas
 
-Esses serviços não fazem parte da licença de compra do ComposeCommerce Starter.
+Esses serviços não fazem parte da licença de distribuição do **Pilgrim - App Estúdio**.
 
 O comprador deve criar suas próprias contas e aceitar os respectivos termos.
 

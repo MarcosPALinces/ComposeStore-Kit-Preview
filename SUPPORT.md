@@ -8,7 +8,7 @@
 
 ## Overview
 
-ComposeCommerce Starter is a source-code starter kit.
+**Pilgrim - App Studio** is a production-architecture Android & Headless E-commerce application suite.
 
 Standard support is intended to help buyers use the original purchased package and identify reproducible issues in the distributed project.
 
@@ -167,7 +167,7 @@ When contacting support, include the information described in the "Information R
 
 ## Visão Geral
 
-O ComposeCommerce Starter é um starter kit de código-fonte.
+O **Pilgrim - App Estúdio** é uma suíte de aplicação Android & E-commerce Headless com arquitetura de produção.
 
 O suporte padrão existe para auxiliar o comprador com o pacote original e com problemas reproduzíveis no projeto distribuído.
 

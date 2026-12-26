@@ -8,7 +8,7 @@
 
 ## Overview
 
-ComposeCommerce Starter is designed to support Android localization through standard string resources.
+**Pilgrim - App Studio** is designed to support native Android localization through standard string resources (`EN` & `PT-BR`).
 
 The recommended commercial setup uses:
 
@@ -173,7 +173,7 @@ Before release, review all user-facing text for:
 
 ## Visão Geral
 
-O ComposeCommerce Starter foi estruturado para utilizar o sistema padrão de internacionalização do Android através de recursos de string.
+O **Pilgrim - App Estúdio** foi estruturado para utilizar o sistema padrão de internacionalização nativa do Android (`PT-BR` e `EN`) através de recursos de string.
 
 A configuração comercial recomendada utiliza:
 

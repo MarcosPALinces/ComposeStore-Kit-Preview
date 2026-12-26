@@ -8,7 +8,7 @@
 
 ## Overview
 
-ComposeCommerce Starter is designed to run without a backend, external API keys, Firebase configuration, or production services.
+**Pilgrim - App Studio** is designed to run smoothly out of the box (with live Sandbox API sync or standalone in-memory fallback) without requiring private production keys.
 
 The demo version uses fake/in-memory repositories, allowing the buyer to open the project and run the main e-commerce frontend flow immediately.
 
@@ -31,7 +31,7 @@ Extract the purchased ZIP file to a local folder.
 Example:
 
 ```text
-C:\Projects\ComposeCommerceStarter\
+C:\Projects\PilgrimAppStudio\
 ```
 
 Do not open the project directly from inside the ZIP file.
@@ -226,7 +226,7 @@ Custom environment configuration, backend integration, and third-party service s
 
 ## Visão Geral
 
-O ComposeCommerce Starter foi desenvolvido para funcionar sem backend, chaves externas de API, configuração Firebase ou serviços de produção.
+O **Pilgrim - App Estúdio** foi desenvolvido para funcionar imediatamente (com sincronização ao vivo na API Sandbox Demo ou fallback autônomo em memória) sem exigir chaves privadas de produção.
 
 A versão demonstrativa utiliza repositories fictícios/em memória, permitindo que o comprador abra o projeto e execute imediatamente o fluxo principal do frontend.
 
@@ -249,7 +249,7 @@ Extraia o arquivo ZIP adquirido para uma pasta local.
 Exemplo:
 
 ```text
-C:\Projetos\ComposeCommerceStarter\
+C:\Projetos\PilgrimAppEstudio\
 ```
 
 Não abra o projeto diretamente de dentro do arquivo ZIP.

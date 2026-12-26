@@ -6,8 +6,10 @@
 ### **Native Android E-Commerce Platform • Kotlin 2.0+ • Jetpack Compose M3 • Offline-First**
 
 [![Explorar Apresentação Interativa](https://img.shields.io/badge/🚀_ACESSAR_APRESENTAÇÃO_INTERATIVA_(HTML_LIVE)-2AE5AF?style=for-the-badge&logo=googlechrome&logoColor=02140D)](https://marcospalinces.github.io/ComposeStore-Kit-Preview/)
-[![Baixar APK Demo](https://img.shields.io/badge/📱_BAIXAR_APK_DEMO-0D1512?style=for-the-badge&logo=android&logoColor=2AE5AF)](APK-Preview/app-release.apk)
+[![Baixar APK Demo](https://img.shields.io/badge/📱_BAIXAR_APK_DEMO_(DIRETO)-0D1512?style=for-the-badge&logo=android&logoColor=2AE5AF)](https://raw.githubusercontent.com/MarcosPALinces/ComposeStore-Kit-Preview/main/APK-Preview/app-demo-release.apk)
 [![Testar Web CMS](https://img.shields.io/badge/💻_WEB_CMS_DEMO_(1--CLIQUE)-111615?style=for-the-badge&logo=cloudflare&logoColor=2AE5AF)](https://pilgrim-cms-demo.marcospalinces.workers.dev)
+
+<sub><b>Nota APK (PT-BR):</b> Download imediato (<code>app-demo-release.apk</code> • ~15 MB). Build pré-Play Store ainda sem assinatura oficial da conta de desenvolvedor Google Play — autorize <i>Fontes desconhecidas</i> / <i>Instalar mesmo assim</i> no Android.<br><b>APK Note (EN):</b> Instant direct download (<code>app-demo-release.apk</code> • ~15 MB). Pre-Play Store preview build awaiting official Google Play developer signing — allow <i>Unknown sources</i> / <i>Install anyway</i> on Android.</sub>
 
 </div>
 

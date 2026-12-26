@@ -19,14 +19,18 @@
 
     <style>
         :root {
-            --bg: #000000;
-            --surface: #080808;
-            --surface-elevated: #0E0E0E;
-            --border: rgba(255, 255, 255, 0.10);
-            --border-hover: rgba(255, 255, 255, 0.28);
-            --text-primary: #F2F2F2;
-            --text-secondary: #A1A1AA;
-            --text-muted: #71717A;
+            --bg: #020504;
+            --surface: #070C0A;
+            --surface-elevated: #0B1310;
+            --emerald-neon: #2AE5AF;
+            --emerald-mid: #10B981;
+            --emerald-deep: #008777;
+            --border: rgba(42, 229, 175, 0.14);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(42, 229, 175, 0.48);
+            --text-primary: #F0FDF9;
+            --text-secondary: #98ADA6;
+            --text-muted: #5B7069;
             --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
             --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
@@ -39,12 +43,15 @@
 
         html {
             scroll-behavior: smooth;
-            background-color: #000000;
+            background-color: var(--bg);
             color-scheme: dark;
         }
 
         body {
             background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 70% 45% at 78% 18%, rgba(0, 135, 119, 0.11), transparent 70%),
+                linear-gradient(180deg, #010302 0%, #030706 50%, #010302 100%);
             color: var(--text-primary);
             font-family: var(--sans);
             line-height: 1.65;
@@ -63,80 +70,97 @@
         body.en a.lang-en { display: inline !important; }
 
         /* =========================================================
-           TOP NAVBAR EM DUAS LINHAS (PADRÃO NOIR DO PORTFÓLIO)
+           FLOATING CAPSULE HEADER (IDENTIDADE PRÓPRIA EMERALD NOIR)
            ========================================================= */
-        .top-nav {
+        .header-outer {
             position: sticky;
-            top: 0;
+            top: 12px;
             z-index: 1000;
-            background: rgba(0, 0, 0, 0.86);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            margin-top: 12px;
         }
 
-        .top-nav-row {
-            max-width: 1280px;
+        .capsule-nav {
+            max-width: 1220px;
             margin: 0 auto;
+            height: 60px;
+            padding: 0 18px 0 20px;
+            border-radius: 16px;
+            background: rgba(5, 10, 8, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(42, 229, 175, 0.08);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 58px;
-            padding: 0 36px;
             gap: 16px;
         }
 
-        .nav-brand {
+        .brand-lockup {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             text-decoration: none;
             color: #FFFFFF;
-            font-weight: 700;
-            font-size: 0.95rem;
-            letter-spacing: -0.02em;
             white-space: nowrap;
-            min-width: 0;
         }
 
-        .octa-mark {
-            width: 20px;
-            height: 20px;
-            display: inline-block;
-            color: #FFFFFF;
-            flex-shrink: 0;
+        .brand-icon {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(42, 229, 175, 0.35));
             transition: transform 0.25s ease;
         }
 
-        .nav-brand:hover .octa-mark {
-            transform: rotate(8deg) scale(1.06);
+        .brand-lockup:hover .brand-icon {
+            transform: scale(1.07);
         }
 
-        .brand-divider {
-            color: rgba(255, 255, 255, 0.25);
-            font-weight: 300;
+        .brand-name {
+            font-weight: 800;
+            font-size: 0.96rem;
+            letter-spacing: -0.02em;
         }
 
-        .brand-mono {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+        .brand-name .emerald {
+            color: var(--emerald-neon);
         }
 
-        .nav-right {
+        .nav-center-links {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
+            list-style: none;
         }
 
-        .lang-toggle {
-            display: inline-flex;
+        .nav-center-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 6px 13px;
+            border-radius: 10px;
+            transition: color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .nav-center-links a:hover {
+            color: var(--emerald-neon);
+            background: rgba(42, 229, 175, 0.07);
+        }
+
+        .nav-controls {
+            display: flex;
             align-items: center;
-            border: 1px solid var(--border);
-            background: #080808;
-            border-radius: 9999px;
+            gap: 9px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            border: 1px solid rgba(42, 229, 175, 0.2);
+            background: #030705;
+            border-radius: 10px;
             padding: 2px;
         }
 
@@ -145,337 +169,289 @@
             border: none;
             color: var(--text-muted);
             font-family: var(--mono);
-            font-size: 0.7rem;
-            font-weight: 600;
+            font-size: 0.69rem;
+            font-weight: 700;
             padding: 5px 10px;
-            border-radius: 9999px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
         }
 
         .lang-btn.active {
-            background: #FFFFFF;
-            color: #000000;
+            background: var(--emerald-neon);
+            color: #02140D;
+            box-shadow: 0 0 12px rgba(42, 229, 175, 0.35);
         }
 
-        .sub-nav-bar {
-            border-top: 1px solid rgba(255, 255, 255, 0.07);
-            background: rgba(8, 8, 8, 0.78);
-        }
-
-        .sub-nav-inner {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 36px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .sub-nav-inner::-webkit-scrollbar {
-            display: none;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            list-style: none;
-            white-space: nowrap;
-        }
-
-        .nav-links li {
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .nav-links li + li::before {
-            content: "";
-            width: 1px;
-            height: 12px;
-            background: rgba(255, 255, 255, 0.14);
-            margin-right: 8px;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 500;
-            padding: 6px 14px;
-            border-radius: 9999px;
-            transition: color 0.18s ease, background-color 0.18s ease;
-        }
-
-        .nav-links a:hover {
-            color: #FFFFFF;
-            background: rgba(255, 255, 255, 0.07);
-        }
-
-        /* Botões Pílula */
-        .pill-btn {
+        /* Botões Emerald Noir */
+        .btn-emerald {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            height: 40px;
-            padding: 0 20px;
-            border-radius: 9999px;
+            height: 42px;
+            padding: 0 22px;
+            border-radius: 12px;
+            background: var(--emerald-neon);
+            color: #02140D;
             font-size: 0.86rem;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
-            cursor: pointer;
+            border: 1px solid var(--emerald-neon);
+            box-shadow: 0 0 24px rgba(42, 229, 175, 0.24);
             transition: all 0.2s ease;
             white-space: nowrap;
         }
 
-        .pill-btn.sm {
+        .btn-emerald:hover {
+            background: #5BF0C4;
+            box-shadow: 0 0 34px rgba(42, 229, 175, 0.48);
+            transform: translateY(-1px);
+        }
+
+        .btn-emerald.sm {
             height: 34px;
             padding: 0 14px;
-            font-size: 0.79rem;
+            font-size: 0.78rem;
+            border-radius: 10px;
         }
 
-        .pill-btn-white {
-            background: #FFFFFF;
-            color: #000000;
-            border: 1px solid #FFFFFF;
-            box-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
+        .btn-obsidian {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 20px;
+            border-radius: 12px;
+            background: rgba(42, 229, 175, 0.04);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid rgba(42, 229, 175, 0.24);
+            transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
-        .pill-btn-white:hover {
-            background: #E4E4E7;
-            box-shadow: 0 0 26px rgba(255, 255, 255, 0.32);
-            transform: translateY(-1px);
-        }
-
-        .pill-btn-noir {
-            background: #080808;
-            color: #EDEDED;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-
-        .pill-btn-noir:hover {
-            background: #121212;
-            border-color: rgba(255, 255, 255, 0.45);
+        .btn-obsidian:hover {
+            background: rgba(42, 229, 175, 0.11);
+            border-color: var(--emerald-neon);
             color: #FFFFFF;
             transform: translateY(-1px);
+        }
+
+        .btn-obsidian.sm {
+            height: 34px;
+            padding: 0 13px;
+            font-size: 0.78rem;
+            border-radius: 10px;
         }
 
         /* =========================================================
-           HERO STAGE COM OCTAEDRO REGULAR 3D REATIVO AO CURSOR
+           SPLIT-STAGE PRODUCT HERO (ESQUERDA PRODUTO | DIREITA REATOR 3D)
            ========================================================= */
-        .hero-stage {
-            position: relative;
-            max-width: 1280px;
+        .hero-wrap {
+            max-width: 1220px;
             margin: 0 auto;
-            padding: 28px 36px 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
+            padding: 36px 24px 32px;
         }
 
-        .hero-top-pill-wrap {
-            display: flex;
-            justify-content: center;
-        }
-
-        .announce-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 5px 7px 5px 10px;
-            border-radius: 9999px;
-            background: #080808;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            text-decoration: none;
-            color: var(--text-primary);
-            font-size: 0.8rem;
-            transition: border-color 0.2s ease;
-        }
-
-        .announce-pill:hover {
-            border-color: rgba(255, 255, 255, 0.38);
-        }
-
-        .announce-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 2px 9px;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.10);
-            color: #FFFFFF;
-            font-family: var(--mono);
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-        }
-
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #FFFFFF;
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
-        }
-
-        .announce-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(255, 255, 255, 0.04);
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #FFFFFF;
-        }
-
-        .hero-center-grid {
+        .hero-split {
             display: grid;
-            grid-template-columns: 1.12fr 0.9fr 0.98fr;
+            grid-template-columns: 1.12fr 0.88fr;
             align-items: center;
-            gap: 24px;
-            padding: 12px 0 18px;
+            gap: 32px;
         }
 
-        .pilgrim-emblem-row {
+        .product-badge-bar {
             display: inline-flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 16px;
+            gap: 10px;
+            padding: 5px 13px 5px 8px;
+            border-radius: 10px;
+            background: rgba(42, 229, 175, 0.06);
+            border: 1px solid rgba(42, 229, 175, 0.24);
+            margin-bottom: 20px;
         }
 
-        .pilgrim-logo-box {
+        .badge-icon-wrap {
             position: relative;
-            width: 56px;
-            height: 56px;
-            border-radius: 15px;
-            background: #0D0F12;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            padding: 5px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #040907;
+            border: 1px solid rgba(42, 229, 175, 0.3);
+            padding: 3px;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
         }
 
-        .pilgrim-logo-box img {
+        .badge-icon-wrap img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
 
-        .pilgrim-bag-badge {
-            position: absolute;
-            bottom: -5px;
-            left: -5px;
-            width: 22px;
-            height: 22px;
-            border-radius: 7px;
-            background: #050505;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #FFFFFF;
-        }
-
-        .eyebrow-mono {
+        .badge-mono-text {
             font-family: var(--mono);
-            font-size: 0.72rem;
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            letter-spacing: 0.13em;
-            color: var(--text-secondary);
-            display: block;
+            color: var(--emerald-neon);
         }
 
-        .hero-headline {
-            font-size: clamp(2.35rem, 4vw, 3.85rem);
-            font-weight: 700;
-            line-height: 1.06;
+        .hero-title {
+            font-size: clamp(2.45rem, 4.4vw, 4.1rem);
+            font-weight: 800;
+            line-height: 1.04;
             letter-spacing: -0.042em;
             color: #FFFFFF;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
-        .hero-headline .muted-line {
-            color: #8A8F98;
-            font-weight: 600;
+        .hero-title .emerald-grad {
+            background: linear-gradient(135deg, #2AE5AF 0%, #10B981 55%, #009886 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .hero-subcopy {
-            font-size: 0.96rem;
+        .hero-lead {
+            font-size: 0.99rem;
             color: var(--text-secondary);
-            max-width: 480px;
-            line-height: 1.68;
+            max-width: 540px;
+            line-height: 1.7;
+            margin-bottom: 26px;
         }
 
-        .hero-subcopy strong {
+        .hero-lead strong {
             color: #FFFFFF;
         }
 
-        .octa-canvas-wrap {
+        .hero-cta-dock {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .hero-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .metric-mini {
+            padding-left: 12px;
+            border-left: 2px solid var(--emerald-deep);
+        }
+
+        .metric-mini-val {
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--emerald-neon);
+        }
+
+        .metric-mini-lbl {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        /* PALCO DIREITO: CÂMARA DO OCTAEDRO DUAL-CORE VERDE NEON */
+        .reactor-bay {
+            position: relative;
+            border-radius: 22px;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(42, 229, 175, 0.085) 0%, rgba(5, 11, 9, 0.92) 64%, #030605 100%);
+            border: 1px solid var(--border);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 430px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(0, 135, 119, 0.07);
+            overflow: hidden;
+        }
+
+        /* Cantoneiras técnicas HUD Esmeralda */
+        .hud-corner {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: rgba(42, 229, 175, 0.45);
+            pointer-events: none;
+        }
+        .hud-corner.tl { top: 10px; left: 10px; border-top: 1.5px solid; border-left: 1.5px solid; }
+        .hud-corner.tr { top: 10px; right: 10px; border-top: 1.5px solid; border-right: 1.5px solid; }
+        .hud-corner.bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+        .hud-corner.br { bottom: 10px; right: 10px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+        .reactor-hud-top,
+        .reactor-hud-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 0.67rem;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .emerald-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--emerald-neon);
+            font-weight: 700;
+        }
+
+        .emerald-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--emerald-neon);
+            box-shadow: 0 0 8px var(--emerald-neon);
+        }
+
+        .reactor-canvas-box {
             position: relative;
             width: 100%;
-            height: 350px;
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
+            min-height: 340px;
         }
 
-        #octa-canvas {
+        #emerald-octa-canvas {
             width: 100%;
-            max-width: 440px;
-            aspect-ratio: 440 / 380;
+            max-width: 420px;
+            aspect-ratio: 420 / 350;
             height: auto;
-            pointer-events: none;
+            cursor: grab;
         }
 
-        .hero-right {
-            justify-self: end;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            max-width: 340px;
-        }
-
-        .axiom-item {
-            padding-left: 16px;
-            border-left: 1px solid rgba(255, 255, 255, 0.2);
-            transition: border-color 0.25s ease;
-        }
-
-        .axiom-item:hover {
-            border-left-color: #FFFFFF;
-        }
-
-        .axiom-title {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: #FFFFFF;
-            margin-bottom: 2px;
-        }
-
-        .axiom-meta {
-            font-family: var(--mono);
-            font-size: 0.73rem;
-            color: var(--text-muted);
-        }
-
-        /* Faixa Compacta de Stacks com Ícones Oficiais */
-        .hero-telemetry-bar {
+        /* Faixa de Stacks com Ícones Oficiais */
+        .stack-ribbon {
+            margin-top: 28px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: rgba(7, 12, 10, 0.75);
+            border: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-wrap: wrap;
             gap: 8px 10px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
         }
 
         .stack-chip {
@@ -483,16 +459,15 @@
             align-items: center;
             gap: 7px;
             height: 30px;
-            padding: 0 11px;
-            border-radius: 9999px;
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            padding: 0 12px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             font-family: var(--mono);
             font-size: 0.71rem;
             font-weight: 600;
-            letter-spacing: 0.03em;
-            color: #A1A1AA;
-            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
             white-space: nowrap;
         }
 
@@ -503,185 +478,155 @@
         }
 
         .stack-chip:hover {
+            border-color: var(--border-hover);
             color: #FFFFFF;
-            border-color: rgba(255, 255, 255, 0.32);
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(42, 229, 175, 0.06);
         }
 
         /* =========================================================
-           SEÇÕES & COMPONENTES ARQUITETURAIS NOIR
+           SEÇÕES DE CONTEÚDO EMERALD NOIR
            ========================================================= */
-        .main-wrap {
-            max-width: 1240px;
+        .content-wrap {
+            max-width: 1220px;
             margin: 0 auto;
-            padding: 16px 36px 100px;
+            padding: 20px 24px 100px;
         }
 
-        .arch-section {
-            position: relative;
-            padding: 68px 0;
-            border-top: 1px solid var(--border);
+        .emerald-section {
+            padding: 64px 0;
+            border-top: 1px solid rgba(42, 229, 175, 0.12);
         }
 
-        .arch-section::before,
-        .arch-section::after {
-            content: "+";
-            position: absolute;
-            top: -11px;
-            font-family: var(--mono);
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.26);
-            pointer-events: none;
-        }
-        .arch-section::before { left: -4px; }
-        .arch-section::after { right: -4px; }
-
-        .section-head {
+        .sec-header {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 20px;
-            margin-bottom: 32px;
+            gap: 18px;
+            margin-bottom: 30px;
         }
 
-        .section-index {
+        .sec-kicker {
             font-family: var(--mono);
             font-size: 0.72rem;
-            letter-spacing: 0.13em;
+            font-weight: 700;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 8px;
+            color: var(--emerald-neon);
+            margin-bottom: 6px;
             display: block;
         }
 
-        .section-h2 {
-            font-size: clamp(1.7rem, 2.7vw, 2.35rem);
-            font-weight: 700;
-            letter-spacing: -0.035em;
+        .sec-h2 {
+            font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
             color: #FFFFFF;
-            line-height: 1.15;
+            line-height: 1.14;
         }
 
-        .section-desc {
-            font-size: 0.95rem;
+        .sec-lead {
+            font-size: 0.94rem;
             color: var(--text-secondary);
-            max-width: 560px;
-            line-height: 1.68;
+            max-width: 540px;
+            line-height: 1.65;
         }
 
-        .noir-card {
+        .emerald-card {
             background: var(--surface);
+            border: 1px solid var(--border-subtle);
             border-radius: 16px;
-            border: 1px solid var(--border);
-            transition: border-color 0.22s ease;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .noir-card:hover {
+        .emerald-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(42, 229, 175, 0.55), transparent);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .emerald-card:hover {
             border-color: var(--border-hover);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
         }
 
-        /* Hub de Download APK & Sandbox Live */
-        .sandbox-shell {
-            padding: 30px;
-            background: linear-gradient(180deg, #0B0B0B 0%, #060606 100%);
+        .emerald-card:hover::before {
+            opacity: 1;
         }
 
-        .live-badge-mono {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 4px 12px;
-            border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.05);
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            color: #FFFFFF;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .sandbox-actions-grid {
+        /* 4 Action Tiles (APK + CMS + Health + Portfolio) */
+        .dock-grid-4 {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-top: 22px;
+            gap: 14px;
         }
 
-        .action-tile {
+        .dock-tile {
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text-primary);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
-            padding: 18px;
-            border-radius: 12px;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.13);
-            background: #0A0A0A;
-            color: var(--text-primary);
-            transition: all 0.2s ease;
+            gap: 16px;
         }
 
-        .action-tile:hover {
-            border-color: rgba(255, 255, 255, 0.48);
-            background: #121212;
-            transform: translateY(-2px);
+        .dock-tile.featured-emerald {
+            background: linear-gradient(155deg, rgba(42, 229, 175, 0.16) 0%, rgba(7, 15, 12, 0.96) 75%);
+            border-color: rgba(42, 229, 175, 0.42);
         }
 
-        .action-tile.primary-tile {
-            background: #FFFFFF;
-            color: #000000;
-            border-color: #FFFFFF;
-        }
-
-        .action-tile.primary-tile:hover {
-            background: #E4E4E7;
-        }
-
-        .action-tile-top {
+        .dock-tile-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-family: var(--mono);
             font-size: 0.7rem;
-            opacity: 0.75;
+            color: var(--emerald-neon);
         }
 
-        .action-tile-title {
-            font-size: 0.93rem;
+        .dock-tile-title {
+            font-size: 0.98rem;
             font-weight: 700;
-            margin-bottom: 3px;
+            color: #FFFFFF;
+            margin-bottom: 4px;
         }
 
-        .action-tile-sub {
-            font-size: 0.77rem;
-            opacity: 0.78;
-            line-height: 1.45;
+        .dock-tile-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.48;
         }
 
-        /* Galeria Mobile & Vídeos Reais */
-        .screens-grid-2 {
+        /* Galeria Mobile & Gravações .WEBM */
+        .media-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 16px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
-        .screen-card {
+        .media-card {
             padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 14px;
         }
 
-        .screen-media-box {
+        .phone-viewport {
             width: 100%;
             height: 410px;
-            background: #030303;
-            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 12px;
+            background: #030605;
+            border: 1px solid rgba(42, 229, 175, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -689,7 +634,7 @@
             overflow: hidden;
         }
 
-        .screen-media-box img {
+        .phone-viewport img {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
@@ -698,49 +643,62 @@
             transition: transform 0.25s ease;
         }
 
-        .screen-media-box img:hover {
-            transform: scale(1.018);
+        .phone-viewport img:hover {
+            transform: scale(1.02);
         }
 
-        .screen-media-box video {
+        .phone-viewport video {
             max-width: 100%;
             max-height: 100%;
             border-radius: 8px;
             background: #000000;
         }
 
-        .screen-caption h4 {
+        .media-caption h4 {
             font-size: 0.96rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #FFFFFF;
             margin-bottom: 4px;
         }
 
-        .screen-caption p {
+        .media-caption p {
             font-size: 0.84rem;
             color: var(--text-secondary);
             line-height: 1.58;
         }
 
-        /* Arquitetura & Features */
-        .bento-features {
+        /* Blueprint 6 Pilares */
+        .blueprint-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
         }
 
-        .feature-cell {
+        .blueprint-cell {
             padding: 24px;
         }
 
-        .feature-cell h3 {
+        .bp-num {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--emerald-neon);
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: rgba(42, 229, 175, 0.08);
+            border: 1px solid rgba(42, 229, 175, 0.2);
+        }
+
+        .blueprint-cell h3 {
             font-size: 1rem;
             font-weight: 700;
             color: #FFFFFF;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
 
-        .feature-cell p {
+        .blueprint-cell p {
             font-size: 0.85rem;
             color: var(--text-secondary);
             line-height: 1.62;
@@ -749,21 +707,21 @@
         code {
             font-family: var(--mono);
             font-size: 0.76rem;
-            color: #E4E4E7;
-            background: rgba(255, 255, 255, 0.07);
+            color: var(--emerald-neon);
+            background: rgba(42, 229, 175, 0.08);
             padding: 1px 6px;
             border-radius: 4px;
-            border: 1px solid rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(42, 229, 175, 0.18);
         }
 
-        /* Guias de Documentação */
-        .docs-grid {
+        /* Guias Técnicos */
+        .docs-row-5 {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 12px;
         }
 
-        .doc-tile {
+        .doc-card {
             padding: 18px;
             text-decoration: none;
             color: var(--text-primary);
@@ -773,22 +731,28 @@
             gap: 12px;
         }
 
-        .doc-tile h4 {
+        .doc-card h4 {
             font-size: 0.9rem;
             font-weight: 700;
             color: #FFFFFF;
             margin-bottom: 4px;
         }
 
-        .doc-tile p {
+        .doc-card p {
             font-size: 0.78rem;
             color: var(--text-secondary);
             line-height: 1.5;
         }
 
+        .doc-lang-tag {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--emerald-neon);
+        }
+
         footer {
-            border-top: 1px solid var(--border);
-            padding: 36px;
+            border-top: 1px solid rgba(42, 229, 175, 0.14);
+            padding: 36px 24px;
             text-align: center;
             font-family: var(--mono);
             font-size: 0.75rem;
@@ -796,7 +760,7 @@
         }
 
         footer a {
-            color: #FFFFFF;
+            color: var(--emerald-neon);
             text-decoration: none;
         }
 
@@ -805,7 +769,7 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: rgba(0, 0, 0, 0.93);
+            background: rgba(1, 5, 4, 0.93);
             backdrop-filter: blur(14px);
             display: flex;
             flex-direction: column;
@@ -833,94 +797,53 @@
             max-height: 80vh;
             object-fit: contain;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(42, 229, 175, 0.35);
         }
 
         .lightbox-cap {
             margin-top: 14px;
             font-family: var(--mono);
             font-size: 0.78rem;
-            color: var(--text-primary);
+            color: var(--emerald-neon);
             padding: 6px 16px;
             border-radius: 9999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            background: #0A0A0A;
+            border: 1px solid rgba(42, 229, 175, 0.25);
+            background: #060D0A;
         }
 
         /* Responsividade */
-        @media (max-width: 1100px) {
-            .top-nav-row, .sub-nav-inner, .hero-stage, .main-wrap {
-                padding-left: 24px;
-                padding-right: 24px;
-            }
-            .docs-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+        @media (max-width: 1080px) {
+            .nav-center-links { display: none; }
+            .docs-row-5 { grid-template-columns: repeat(3, 1fr); }
         }
 
-        @media (max-width: 960px) {
-            .hero-center-grid {
-                grid-template-columns: 1.05fr 0.95fr;
-                gap: 20px;
+        @media (max-width: 920px) {
+            .hero-split {
+                grid-template-columns: 1fr;
             }
-            .hero-right {
-                grid-column: span 2;
-                justify-self: stretch;
-                max-width: 100%;
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 14px 24px;
+            .reactor-bay {
+                min-height: 360px;
             }
-            .sandbox-actions-grid {
+            .dock-grid-4 {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .bento-features {
+            .blueprint-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        @media (max-width: 700px) {
-            .top-nav-row { padding: 0 16px; height: 54px; }
-            .sub-nav-inner { padding: 0 12px; justify-content: flex-start; height: 42px; }
-            .brand-mono, .brand-divider { display: none; }
-            .hero-stage, .main-wrap { padding-left: 16px; padding-right: 16px; }
-            .announce-cta { display: none; }
-            .hero-center-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .pilgrim-emblem-row {
-                justify-content: center;
-                text-align: left;
-            }
-            .hero-left {
-                order: 2;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-            }
-            .octa-canvas-wrap {
-                order: 1;
-                height: auto;
-                max-width: 290px;
-                margin: 0 auto;
-            }
-            .hero-right {
-                order: 3;
-                grid-column: span 1;
-                grid-template-columns: 1fr;
-                text-align: left;
-            }
-            .sandbox-actions-grid,
-            .screens-grid-2,
-            .bento-features,
-            .docs-grid {
+        @media (max-width: 680px) {
+            .header-outer { padding: 0 12px; }
+            .capsule-nav { padding: 0 12px; height: 54px; }
+            .hero-wrap, .content-wrap { padding-left: 16px; padding-right: 16px; }
+            .hero-metrics-row,
+            .dock-grid-4,
+            .media-grid-2,
+            .blueprint-grid,
+            .docs-row-5 {
                 grid-template-columns: 1fr;
             }
-            .screen-media-box { height: 320px; }
-        }
-
-        @media (max-width: 480px) {
+            .phone-viewport { height: 320px; }
             .hide-xs { display: none; }
         }
     </style>
@@ -928,140 +851,136 @@
 <body>
 
     <!-- =========================================================
-         BARRA DE NAVEGAÇÃO SUPERIOR EM DUAS LINHAS (PT-BR & EN)
+         CÁPSULA SUPERIOR FLUTUANTE COM O NOVO ÍCONE OFICIAL PILGRIM
          ========================================================= -->
-    <header class="top-nav">
-        <div class="top-nav-row">
-            <a href="#" class="nav-brand">
-                <svg class="octa-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <polygon points="12,2 21,12 12,22 3,12" />
-                    <polyline points="12,2 9.2,13.2 12,22" />
-                    <polyline points="3,12 9.2,13.2 21,12" />
-                </svg>
-                <span class="lang-pt">Pilgrim — App Estúdio</span>
-                <span class="lang-en">Pilgrim — App Studio</span>
-                <span class="brand-divider">/</span>
-                <span class="brand-mono lang-pt">Linces Dev Estúdio de Aplicações</span>
-                <span class="brand-mono lang-en">Linces Dev Applications Studio</span>
+    <div class="header-outer">
+        <header class="capsule-nav">
+            <a href="#" class="brand-lockup">
+                <img src="assets/images/pilgrim-logo.png" alt="Pilgrim Official Icon" class="brand-icon">
+                <span class="brand-name">
+                    <span class="emerald">Pilgrim</span>
+                    <span style="color:rgba(255,255,255,0.28);font-weight:400;"> — </span>
+                    <span class="lang-pt">App Estúdio</span>
+                    <span class="lang-en">App Studio</span>
+                </span>
             </a>
 
-            <div class="nav-right">
-                <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+            <ul class="nav-center-links">
+                <li><a href="#sandbox" class="lang-pt">APK &amp; Sandbox 24/7</a><a href="#sandbox" class="lang-en">APK &amp; Live Sandbox</a></li>
+                <li><a href="#showcase" class="lang-pt">Telas &amp; Vídeos</a><a href="#showcase" class="lang-en">Screens &amp; Videos</a></li>
+                <li><a href="#architecture" class="lang-pt">Engenharia Android</a><a href="#architecture" class="lang-en">Android Engineering</a></li>
+                <li><a href="#docs" class="lang-pt">Guias Técnicos</a><a href="#docs" class="lang-en">Technical Guides</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
                     <button type="button" class="lang-btn active" onclick="setLanguage('pt')">PT-BR</button>
                     <button type="button" class="lang-btn" onclick="setLanguage('en')">EN</button>
                 </div>
-                <a href="https://marcospalinces.github.io/" target="_blank" rel="noopener noreferrer" class="pill-btn sm pill-btn-noir hide-xs">
+                <a href="https://marcospalinces.github.io/" target="_blank" rel="noopener noreferrer" class="btn-obsidian sm hide-xs">
                     <span class="lang-pt">Portfólio ↗</span>
                     <span class="lang-en">Portfolio ↗</span>
                 </a>
-                <a href="APK-Preview/app-release.apk" class="pill-btn sm pill-btn-white">
+                <a href="APK-Preview/app-release.apk" class="btn-emerald sm">
                     <span class="lang-pt">Baixar APK ↓</span>
                     <span class="lang-en">Download APK ↓</span>
                 </a>
             </div>
-        </div>
-
-        <nav class="sub-nav-bar" aria-label="Navegação do produto">
-            <div class="sub-nav-inner">
-                <ul class="nav-links">
-                    <li><a href="#sandbox" class="lang-pt">APK &amp; Demo 24/7</a><a href="#sandbox" class="lang-en">APK &amp; Live Demo</a></li>
-                    <li><a href="#showcase" class="lang-pt">Telas &amp; Vídeos</a><a href="#showcase" class="lang-en">Screens &amp; Videos</a></li>
-                    <li><a href="#architecture" class="lang-pt">Arquitetura Android</a><a href="#architecture" class="lang-en">Android Architecture</a></li>
-                    <li><a href="#docs" class="lang-pt">Documentação Técnica</a><a href="#docs" class="lang-en">Technical Docs</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+        </header>
+    </div>
 
     <!-- =========================================================
-         HERO STAGE COM OCTAEDRO REGULAR 3D REATIVO AO CURSOR
+         HERO ASSIMÉTRICO: PRODUTO À ESQUERDA | OCTAEDRO ESMERALDA À DIREITA
          ========================================================= -->
-    <section class="hero-stage">
-        <div class="hero-top-pill-wrap">
-            <a href="#sandbox" class="announce-pill">
-                <span class="announce-tag">
-                    <span class="status-dot"></span>
-                    ANDROID DEMO
-                </span>
-                <span class="lang-pt">Pilgrim E-commerce • APK conectado à Sandbox isolada 24/7</span>
-                <span class="lang-en">Pilgrim E-commerce • Native APK connected to 24/7 isolated Sandbox</span>
-                <span class="announce-cta">
-                    <span class="lang-pt">Baixar e testar ›</span>
-                    <span class="lang-en">Download &amp; test ›</span>
-                </span>
-            </a>
-        </div>
-
-        <div class="hero-center-grid">
-            <!-- Coluna Esquerda: Marca Pilgrim + Apresentação -->
-            <div class="hero-left">
-                <div class="pilgrim-emblem-row">
-                    <div class="pilgrim-logo-box">
-                        <img src="assets/images/pilgrim-logo.png" alt="Pilgrim Logo">
-                        <span class="pilgrim-bag-badge" title="Pilgrim E-commerce">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
-                                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
-                            </svg>
-                        </span>
-                    </div>
-                    <div>
-                        <span class="eyebrow-mono lang-pt">Pilgrim E-commerce • Cliente Mobile Nativo</span>
-                        <span class="eyebrow-mono lang-en">Pilgrim E-commerce • Native Mobile Client</span>
-                        <span style="font-size:0.82rem;color:#FFFFFF;font-weight:600;">Android SDK 35 • PT-BR &amp; EN</span>
-                    </div>
+    <section class="hero-wrap">
+        <div class="hero-split">
+            <!-- COLUNA ESQUERDA: APRESENTAÇÃO DO PRODUTO PILGRIM -->
+            <div>
+                <div class="product-badge-bar">
+                    <span class="badge-icon-wrap">
+                        <img src="assets/images/pilgrim-logo.png" alt="Pilgrim">
+                    </span>
+                    <span class="badge-mono-text lang-pt">Pilgrim E-commerce • Android Nativo &amp; Headless</span>
+                    <span class="badge-mono-text lang-en">Pilgrim E-commerce • Native Android &amp; Headless</span>
                 </div>
 
-                <h1 class="hero-headline">
-                    <span class="lang-pt">Pilgrim — App Estúdio.<br><span class="muted-line">E-commerce Nativo.</span></span>
-                    <span class="lang-en">Pilgrim — App Studio.<br><span class="muted-line">Native E-commerce.</span></span>
+                <h1 class="hero-title">
+                    <span class="lang-pt">Pilgrim<br><span class="emerald-grad">App Estúdio.</span></span>
+                    <span class="lang-en">Pilgrim<br><span class="emerald-grad">App Studio.</span></span>
                 </h1>
 
-                <p class="hero-subcopy lang-pt">
-                    Aplicativo Android 100% <strong>Kotlin 2.0+ &amp; Jetpack Compose (Material Design 3)</strong> com persistência <strong>Room Offline-First</strong>, navegação Type-Safe, internacionalização nativa (<strong>PT-BR &amp; EN</strong>) e sincronização Server-Driven UI em tempo real com o painel Web CMS e API Spring Boot 3.
+                <p class="hero-lead lang-pt">
+                    Aplicativo móvel 100% <strong>Kotlin 2.0+ &amp; Jetpack Compose (Material Design 3)</strong> projetado com arquitetura <strong>Offline-First (Room + HTTP ETag)</strong>, internacionalização nativa (<strong>PT-BR &amp; EN</strong>) e sincronização Server-Driven UI ao vivo com o painel Web CMS e API Spring Boot 3.
                 </p>
-                <p class="hero-subcopy lang-en">
-                    100% <strong>Kotlin 2.0+ &amp; Jetpack Compose (Material Design 3)</strong> Android application featuring <strong>Offline-First Room persistence</strong>, Type-Safe navigation, native internationalization (<strong>EN &amp; PT-BR</strong>), and live Server-Driven UI synchronization with the Web CMS and Spring Boot 3 API.
+                <p class="hero-lead lang-en">
+                    100% <strong>Kotlin 2.0+ &amp; Jetpack Compose (Material Design 3)</strong> mobile platform engineered with <strong>Offline-First Room persistence (HTTP ETag)</strong>, native internationalization (<strong>EN &amp; PT-BR</strong>), and live Server-Driven UI synchronization with the Web CMS and Spring Boot 3 API.
                 </p>
+
+                <div class="hero-cta-dock">
+                    <a href="APK-Preview/app-release.apk" class="btn-emerald">
+                        <span class="lang-pt">Baixar APK de Demonstração ↓</span>
+                        <span class="lang-en">Download Demo APK ↓</span>
+                    </a>
+                    <a href="https://pilgrim-cms-demo.marcospalinces.workers.dev" target="_blank" rel="noopener noreferrer" class="btn-obsidian">
+                        <span class="lang-pt">Abrir Web CMS (1-Clique) ↗</span>
+                        <span class="lang-en">Launch Web CMS (1-Click) ↗</span>
+                    </a>
+                </div>
+
+                <div class="hero-metrics-row">
+                    <div class="metric-mini">
+                        <div class="metric-mini-val">18+ Screens</div>
+                        <div class="metric-mini-lbl lang-pt">Jornada E-commerce completa</div>
+                        <div class="metric-mini-lbl lang-en">Full shopping &amp; OMS lifecycle</div>
+                    </div>
+                    <div class="metric-mini">
+                        <div class="metric-mini-val">Offline-First</div>
+                        <div class="metric-mini-lbl lang-pt">Room DB + validação ETag</div>
+                        <div class="metric-mini-lbl lang-en">Room DB + HTTP ETag cache</div>
+                    </div>
+                    <div class="metric-mini">
+                        <div class="metric-mini-val">PT-BR / EN</div>
+                        <div class="metric-mini-lbl lang-pt">Multi-idioma nativo Android</div>
+                        <div class="metric-mini-lbl lang-en">Native locale adaptation</div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Coluna Central: Octaedro Regular 3D (Iluminação Sutil Direcional, Zero Círculo Visível) -->
-            <div class="octa-canvas-wrap" aria-hidden="true">
-                <canvas id="octa-canvas"></canvas>
-            </div>
+            <!-- COLUNA DIREITA: CÂMARA DO OCTAEDRO DUAL-CORE ESMERALDA NEON -->
+            <div class="reactor-bay">
+                <span class="hud-corner tl"></span>
+                <span class="hud-corner tr"></span>
+                <span class="hud-corner bl"></span>
+                <span class="hud-corner br"></span>
 
-            <!-- Coluna Direita: Destaques Executivos -->
-            <div class="hero-right">
-                <div class="axiom-item">
-                    <div class="axiom-title lang-pt">18+ Telas Prontas para Produção</div>
-                    <div class="axiom-title lang-en">18+ Production-Ready Screens</div>
-                    <div class="axiom-meta">Splash • Auth • Home • Cart • Checkout • OMS</div>
+                <div class="reactor-hud-top">
+                    <span class="emerald-live-pill">
+                        <span class="emerald-dot"></span>
+                        PILGRIM CORE // EMERALD GYRO
+                    </span>
+                    <span id="gyro-readout">AXIS 22° // 60 FPS</span>
                 </div>
-                <div class="axiom-item">
-                    <div class="axiom-title lang-pt">Offline-First &amp; Sync HTTP ETag</div>
-                    <div class="axiom-title lang-en">Offline-First &amp; HTTP ETag Sync</div>
-                    <div class="axiom-meta">Room DB • StateFlow UDF • Dagger Hilt</div>
+
+                <div class="reactor-canvas-box">
+                    <canvas id="emerald-octa-canvas"></canvas>
                 </div>
-                <div class="axiom-item">
-                    <div class="axiom-title lang-pt">Multi-Idioma &amp; Segurança Keystore</div>
-                    <div class="axiom-title lang-en">Multi-Language &amp; Keystore Security</div>
-                    <div class="axiom-meta">PT-BR / EN • AES-GCM • HTTPS Strict</div>
-                </div>
-                <div class="axiom-item">
-                    <div class="axiom-title lang-pt">Coexistência Limpa Prod &amp; Demo</div>
-                    <div class="axiom-title lang-en">Isolated Prod &amp; Demo Flavors</div>
-                    <div class="axiom-meta">com.composestore.app.demo • org-demo</div>
+
+                <div class="reactor-hud-bottom">
+                    <span class="lang-pt">IMPULSO MAGNÉTICO REATIVO AO CURSOR</span>
+                    <span class="lang-en">CURSOR-REACTIVE MAGNETIC TORQUE</span>
+                    <span>ORG-DEMO // 24/7</span>
                 </div>
             </div>
         </div>
 
-        <!-- Faixa Compacta de Ícones Oficiais -->
-        <div class="hero-telemetry-bar" aria-label="Stacks do aplicativo">
+        <!-- FAIXA DE STACKS COM ÍCONES OFICIAIS -->
+        <div class="stack-ribbon" aria-label="Stacks do Pilgrim">
             <span class="stack-chip">
                 <svg viewBox="0 0 24 24"><defs><linearGradient id="kt" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7F52FF"/><stop offset="100%" stop-color="#E44857"/></linearGradient></defs><path fill="url(#kt)" d="M2 2h20L12 12l10 10H2V2z"/></svg>
                 Kotlin 2.0+
             </span>
             <span class="stack-chip">
-                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path fill="#3DDC84" d="M5 9.8l6 3.4v6.5l-6-3.3V9.8z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path fill="#2AE5AF" d="M5 9.8l6 3.4v6.5l-6-3.3V9.8z"/></svg>
                 Jetpack Compose M3
             </span>
             <span class="stack-chip">
@@ -1069,7 +988,7 @@
                 Android SDK 35
             </span>
             <span class="stack-chip">
-                <svg viewBox="0 0 24 24"><path fill="#4169E1" d="M12 2C7 2 3 4.2 3 7v10c0 2.8 4 5 9 5s9-2.2 9-5V7c0-2.8-4-5-9-5z"/></svg>
+                <svg viewBox="0 0 24 24"><path fill="#2AE5AF" d="M12 2C7 2 3 4.2 3 7v10c0 2.8 4 5 9 5s9-2.2 9-5V7c0-2.8-4-5-9-5z"/></svg>
                 Room Offline-First
             </span>
             <span class="stack-chip">
@@ -1082,343 +1001,331 @@
             </span>
             <span class="stack-chip">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.1" fill="#61DAFB"/><g fill="none" stroke="#61DAFB" stroke-width="1.3"><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></g></svg>
-                Headless CMS Sync
+                Server-Driven CMS
             </span>
         </div>
     </section>
 
-    <main class="main-wrap">
+    <main class="content-wrap">
 
         <!-- =========================================================
-             SEÇÃO 01: DOWNLOAD DO APK & TESTE AO VIVO 24/7
+             01 // CENTRAL DE DOWNLOAD & SANDBOX 24/7
              ========================================================= -->
-        <section id="sandbox" class="arch-section">
-            <div class="section-head">
+        <section id="sandbox" class="emerald-section">
+            <div class="sec-header">
                 <div>
-                    <span class="section-index">01 // Live Mobile &amp; CMS Verification</span>
-                    <h2 class="section-h2 lang-pt">Baixar APK &amp; Testar Ecossistema ao Vivo</h2>
-                    <h2 class="section-h2 lang-en">Download APK &amp; Try the Live Ecosystem</h2>
+                    <span class="sec-kicker">01 // Live Ecosystem Access</span>
+                    <h2 class="sec-h2 lang-pt">Teste o Aplicativo &amp; Painel Gestor ao Vivo</h2>
+                    <h2 class="sec-h2 lang-en">Test the Mobile App &amp; Admin Studio Live</h2>
                 </div>
-                <p class="section-desc lang-pt">
-                    Instale o APK de demonstração em seu smartphone Android e abra o painel Web CMS com 1 clique para validar a sincronização em tempo real no ambiente isolado <code>org-demo</code>.
+                <p class="sec-lead lang-pt">
+                    Ambiente público de demonstração (<code>org-demo</code>) 100% isolado da produção, com login de 1 clique no CMS e reset automático do catálogo a cada hora cheia.
                 </p>
-                <p class="section-desc lang-en">
-                    Install the demonstration APK on your Android smartphone and open the Web CMS with 1 click to verify real-time synchronization against the isolated <code>org-demo</code> sandbox.
+                <p class="sec-lead lang-en">
+                    100% isolated public sandbox (<code>org-demo</code>) featuring 1-click guest CMS access and automated hourly catalog resets.
                 </p>
             </div>
 
-            <div class="noir-card sandbox-shell">
-                <span class="live-badge-mono">
-                    <span class="status-dot"></span>
-                    <span class="lang-pt">Sandbox 24/7 Isolada • Reset Automático a Cada 1h</span>
-                    <span class="lang-en">24/7 Isolated Sandbox • Automated Hourly Reset</span>
-                </span>
+            <div class="dock-grid-4">
+                <a href="APK-Preview/app-release.apk" class="emerald-card dock-tile featured-emerald">
+                    <div class="dock-tile-head">
+                        <span>01 // APK BUILD</span>
+                        <span>↓</span>
+                    </div>
+                    <div>
+                        <div class="dock-tile-title lang-pt">Baixar APK Pilgrim Demo</div>
+                        <div class="dock-tile-title lang-en">Download Pilgrim Demo APK</div>
+                        <div class="dock-tile-desc lang-pt">Pacote isolado <code>.demo</code> (Android 9.0+ • PT-BR &amp; EN).</div>
+                        <div class="dock-tile-desc lang-en">Isolated <code>.demo</code> package (Android 9.0+ • EN &amp; PT-BR).</div>
+                    </div>
+                </a>
 
-                <h3 style="font-size: 1.26rem; color: #FFF; font-weight: 700; margin-bottom: 6px;">
-                    <span class="lang-pt">Integração Real Mobile ↔ API ↔ Web CMS sem necessidade de cadastro</span>
-                    <span class="lang-en">Live Mobile ↔ API ↔ Web CMS integration with zero signup required</span>
-                </h3>
-                <p style="font-size: 0.89rem; color: var(--text-secondary); max-width: 860px;">
-                    <span class="lang-pt">O pacote <code>com.composestore.app.demo</code> (<strong>Pilgrim Demo</strong>) aponta exclusivamente para <code>api-demo</code>, coexistindo com segurança no aparelho e operando checkout PIX/Cartão em simulador Sandbox sem cobranças reais.</span>
-                    <span class="lang-en">The <code>com.composestore.app.demo</code> package (<strong>Pilgrim Demo</strong>) connects exclusively to <code>api-demo</code>, safely coexisting on your device and running PIX/Card checkout in a zero-charge Sandbox simulator.</span>
-                </p>
+                <a href="https://pilgrim-cms-demo.marcospalinces.workers.dev" target="_blank" rel="noopener noreferrer" class="emerald-card dock-tile">
+                    <div class="dock-tile-head">
+                        <span>02 // APP ESTÚDIO</span>
+                        <span>↗</span>
+                    </div>
+                    <div>
+                        <div class="dock-tile-title lang-pt">Abrir Web CMS Demo</div>
+                        <div class="dock-tile-title lang-en">Open Live Web CMS</div>
+                        <div class="dock-tile-desc lang-pt">Entrar como Convidado em 1 clique e editar a vitrine.</div>
+                        <div class="dock-tile-desc lang-en">1-Click Guest Login to orchestrate the mobile storefront.</div>
+                    </div>
+                </a>
 
-                <div class="sandbox-actions-grid">
-                    <a href="APK-Preview/app-release.apk" class="action-tile primary-tile">
-                        <div class="action-tile-top">
-                            <span>01 // ANDROID APK</span>
-                            <span>↓</span>
-                        </div>
-                        <div>
-                            <div class="action-tile-title lang-pt">Baixar APK de Demonstração</div>
-                            <div class="action-tile-title lang-en">Download Demo APK</div>
-                            <div class="action-tile-sub lang-pt">Android 9.0+ (API 28+) • PT-BR &amp; EN</div>
-                            <div class="action-tile-sub lang-en">Android 9.0+ (API 28+) • EN &amp; PT-BR</div>
-                        </div>
-                    </a>
+                <a href="https://api-demo.135-148-205-131.sslip.io/health" target="_blank" rel="noopener noreferrer" class="emerald-card dock-tile">
+                    <div class="dock-tile-head">
+                        <span>03 // TELEMETRY</span>
+                        <span>200 OK</span>
+                    </div>
+                    <div>
+                        <div class="dock-tile-title lang-pt">Healthcheck API Demo</div>
+                        <div class="dock-tile-title lang-en">Demo API /health</div>
+                        <div class="dock-tile-desc lang-pt">Validação em tempo real do Spring Boot + PostgreSQL.</div>
+                        <div class="dock-tile-desc lang-en">Live status check of Spring Boot 3 + PostgreSQL 16.</div>
+                    </div>
+                </a>
 
-                    <a href="https://pilgrim-cms-demo.marcospalinces.workers.dev" target="_blank" rel="noopener noreferrer" class="action-tile">
-                        <div class="action-tile-top">
-                            <span>02 // WEB CMS</span>
-                            <span>↗</span>
-                        </div>
-                        <div>
-                            <div class="action-tile-title lang-pt">Abrir Pilgrim — App Estúdio</div>
-                            <div class="action-tile-title lang-en">Open Pilgrim — App Studio</div>
-                            <div class="action-tile-sub lang-pt">Login 1 clique como Convidado</div>
-                            <div class="action-tile-sub lang-en">1-Click Guest Login (Web CMS)</div>
-                        </div>
-                    </a>
-
-                    <a href="https://api-demo.135-148-205-131.sslip.io/health" target="_blank" rel="noopener noreferrer" class="action-tile">
-                        <div class="action-tile-top">
-                            <span>03 // API HEALTH</span>
-                            <span>200 OK</span>
-                        </div>
-                        <div>
-                            <div class="action-tile-title lang-pt">Status da API Demo (/health)</div>
-                            <div class="action-tile-title lang-en">Demo API Health (/health)</div>
-                            <div class="action-tile-sub lang-pt">Spring Boot 3 + PostgreSQL Live</div>
-                            <div class="action-tile-sub lang-en">Spring Boot 3 + PostgreSQL Live</div>
-                        </div>
-                    </a>
-
-                    <a href="https://marcospalinces.github.io/" target="_blank" rel="noopener noreferrer" class="action-tile">
-                        <div class="action-tile-top">
-                            <span>04 // AUTHOR</span>
-                            <span>↗</span>
-                        </div>
-                        <div>
-                            <div class="action-tile-title lang-pt">Portfólio Marcos Linces</div>
-                            <div class="action-tile-title lang-en">Marcos Linces Portfolio</div>
-                            <div class="action-tile-sub lang-pt">Arquitetura completa &amp; outros cases</div>
-                            <div class="action-tile-sub lang-en">Fullstack architecture &amp; case studies</div>
-                        </div>
-                    </a>
-                </div>
+                <a href="https://marcospalinces.github.io/" target="_blank" rel="noopener noreferrer" class="emerald-card dock-tile">
+                    <div class="dock-tile-head">
+                        <span>04 // ENGINEER</span>
+                        <span>↗</span>
+                    </div>
+                    <div>
+                        <div class="dock-tile-title lang-pt">Portfólio Marcos Linces</div>
+                        <div class="dock-tile-title lang-en">Marcos Linces Portfolio</div>
+                        <div class="dock-tile-desc lang-pt">Visão completa da engenharia, DevOps e outros cases.</div>
+                        <div class="dock-tile-desc lang-en">Complete systems engineering portfolio &amp; case studies.</div>
+                    </div>
+                </a>
             </div>
         </section>
 
         <!-- =========================================================
-             SEÇÃO 02: CAPTURAS REAIS & VÍDEOS EM EXECUÇÃO
+             02 // GALERIA MOBILE & GRAVAÇÕES 60FPS
              ========================================================= -->
-        <section id="showcase" class="arch-section">
-            <div class="section-head">
+        <section id="showcase" class="emerald-section">
+            <div class="sec-header">
                 <div>
-                    <span class="section-index">02 // Visual Showcase &amp; Recordings</span>
-                    <h2 class="section-h2 lang-pt">Interfaces Nativas Material 3 &amp; Gravações</h2>
-                    <h2 class="section-h2 lang-en">Native Material 3 Screens &amp; Recordings</h2>
+                    <span class="sec-kicker">02 // Native UI &amp; Motion</span>
+                    <h2 class="sec-h2 lang-pt">Telas Material Design 3 &amp; Vídeos Reais</h2>
+                    <h2 class="sec-h2 lang-en">Material Design 3 Screens &amp; Live Recordings</h2>
                 </div>
-                <p class="section-desc lang-pt">
-                    Capturas reais em smartphone físico (PT-BR e EN) e gravações da navegação fluida em 100% Jetpack Compose (clique nas imagens para ampliar).
+                <p class="sec-lead lang-pt">
+                    Capturas em aparelho físico (PT-BR e EN) e gravações reais a 60fps demonstrando fluidez declarativa (clique em qualquer tela para ampliar).
                 </p>
-                <p class="section-desc lang-en">
-                    Real smartphone captures (EN &amp; PT-BR) and screen recordings showcasing fluid 100% Jetpack Compose navigation (click images to enlarge).
+                <p class="sec-lead lang-en">
+                    Physical smartphone captures (EN &amp; PT-BR) and 60fps screen recordings showcasing declarative Compose fluidity (click any screen to enlarge).
                 </p>
             </div>
 
-            <div class="screens-grid-2">
-                <div class="noir-card screen-card">
-                    <div class="screen-media-box">
-                        <img src="assets/images/Image_6zs5hv6zs5hv6zs5%20(1).jpg" alt="Pilgrim App Estúdio — Home Dinâmica & Catálogo Dark M3">
+            <div class="media-grid-2">
+                <div class="emerald-card media-card">
+                    <div class="phone-viewport">
+                        <img src="assets/images/Image_6zs5hv6zs5hv6zs5%20(1).jpg" alt="Pilgrim App Estúdio — Home Server-Driven UI & Catálogo Dark M3">
                     </div>
-                    <div class="screen-caption">
-                        <h4 class="lang-pt">Home Dinâmica Server-Driven UI &amp; Destaques (Dark M3)</h4>
-                        <h4 class="lang-en">Dynamic Server-Driven Home &amp; Catalog (Dark M3)</h4>
-                        <p class="lang-pt">Carrossel <code>HorizontalPager</code>, atalhos de departamentos, vitrine de mais vendidos com cálculo de parcelamento e transições suaves.</p>
-                        <p class="lang-en">Automated <code>HorizontalPager</code> carousel, department shortcuts, best-sellers showcase with installment calculation, and fluid transitions.</p>
-                    </div>
-                </div>
-
-                <div class="noir-card screen-card">
-                    <div class="screen-media-box">
-                        <img src="assets/images/Image_6zs5hv6zs5hv6zs5%20(2).jpg" alt="Pilgrim App Estúdio — Campanhas, Cupons & Experiência de Compra">
-                    </div>
-                    <div class="screen-caption">
-                        <h4 class="lang-pt">Campanhas Sazonais, Cupons &amp; Experiência de Compra</h4>
-                        <h4 class="lang-en">Seasonal Campaigns, Promo Coupons &amp; Shopping UX</h4>
-                        <p class="lang-pt">Banners promocionais sincronizados com o CMS, badges de desconto e frete grátis e adição rápida ao carrinho com feedback reativo.</p>
-                        <p class="lang-en">CMS-synchronized promotional banners, discount and free-shipping badges, and instant cart actions with reactive feedback.</p>
+                    <div class="media-caption">
+                        <h4 class="lang-pt">Home Dinâmica Server-Driven UI &amp; Catálogo (Dark M3)</h4>
+                        <h4 class="lang-en">Server-Driven Dynamic Home &amp; Catalog (Dark M3)</h4>
+                        <p class="lang-pt">Carrossel <code>HorizontalPager</code>, departamentos dinâmicos, vitrine de destaques com parcelamento e busca instantânea.</p>
+                        <p class="lang-en">Automated <code>HorizontalPager</code> carousel, dynamic department shortcuts, installment pricing, and instant search.</p>
                     </div>
                 </div>
 
-                <div class="noir-card screen-card">
-                    <div class="screen-media-box">
+                <div class="emerald-card media-card">
+                    <div class="phone-viewport">
+                        <img src="assets/images/Image_6zs5hv6zs5hv6zs5%20(2).jpg" alt="Pilgrim App Estúdio — Campanhas Sazonais, Cupons & Carrinho">
+                    </div>
+                    <div class="media-caption">
+                        <h4 class="lang-pt">Campanhas Sazonais, Cupons &amp; Jornada de Compra</h4>
+                        <h4 class="lang-en">Seasonal Campaigns, Promo Coupons &amp; Cart UX</h4>
+                        <p class="lang-pt">Banners controlados remotamente pelo CMS, selos promocionais e feedback imediato com <code>SnackbarHost</code>.</p>
+                        <p class="lang-en">CMS-controlled promotional banners, discount &amp; free-shipping badges, and reactive <code>SnackbarHost</code> feedback.</p>
+                    </div>
+                </div>
+
+                <div class="emerald-card media-card">
+                    <div class="phone-viewport">
                         <img src="assets/images/EN.jpg" alt="Pilgrim App Studio — Native English Localization (i18n)">
                     </div>
-                    <div class="screen-caption">
+                    <div class="media-caption">
                         <h4 class="lang-pt">Internacionalização Nativa (PT-BR &amp; EN)</h4>
                         <h4 class="lang-en">Native Multi-Language Support (EN &amp; PT-BR)</h4>
-                        <p class="lang-pt">Adaptação automática ao idioma do dispositivo Android via <code>values/</code> e <code>values-pt-rBR/</code> com formatação monetária localizada.</p>
-                        <p class="lang-en">Automatic device-locale adaptation via <code>values/</code> and <code>values-pt-rBR/</code> string resources with localized currency formatting.</p>
+                        <p class="lang-pt">Seleção automática de idioma via recursos oficiais Android (<code>values/</code> e <code>values-pt-rBR/</code>) e moeda localizada.</p>
+                        <p class="lang-en">Automatic locale resolution via official Android string resources (<code>values/</code> &amp; <code>values-pt-rBR/</code>) and currency formatting.</p>
                     </div>
                 </div>
 
-                <div class="noir-card screen-card">
-                    <div class="screen-media-box">
-                        <img src="assets/images/Screenshot_20260829_230724.png" alt="Pilgrim App Estúdio — Detalhes & Fluxo de Navegação">
+                <div class="emerald-card media-card">
+                    <div class="phone-viewport">
+                        <img src="assets/images/Screenshot_20260829_230724.png" alt="Pilgrim App Estúdio — Ergonomia e Contraste AMOLED">
                     </div>
-                    <div class="screen-caption">
-                        <h4 class="lang-pt">Hierarquia Visual &amp; Ergonomia Mobile</h4>
-                        <h4 class="lang-en">Visual Hierarchy &amp; Mobile Ergonomics</h4>
-                        <p class="lang-pt">Superfícies calibradas para alto contraste, leitura confortável e navegação Edge-to-Edge em telas AMOLED modernas.</p>
-                        <p class="lang-en">Calibrated high-contrast surfaces, comfortable typography, and Edge-to-Edge navigation tailored for modern AMOLED displays.</p>
+                    <div class="media-caption">
+                        <h4 class="lang-pt">Acabamento Visual &amp; Ergonomia Edge-to-Edge</h4>
+                        <h4 class="lang-en">Edge-to-Edge Ergonomics &amp; AMOLED Contrast</h4>
+                        <p class="lang-pt">Tokens semânticos de superfície, elevação e contraste desenhados para leitura limpa em temas claro e escuro.</p>
+                        <p class="lang-en">Semantic surface, elevation, and contrast tokens crafted for effortless readability across dark and light modes.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- GRAVAÇÕES REAIS DO REPOSITÓRIO (.WEBM) -->
-            <div class="screens-grid-2">
-                <div class="noir-card screen-card">
-                    <div class="screen-media-box">
+            <div class="media-grid-2">
+                <div class="emerald-card media-card">
+                    <div class="phone-viewport">
                         <video controls muted playsinline preload="metadata" poster="assets/images/Image_6zs5hv6zs5hv6zs5%20(1).jpg">
                             <source src="assets/videos/Screen_recording_20260829_225257.webm" type="video/webm">
                         </video>
                     </div>
-                    <div class="screen-caption">
-                        <h4 class="lang-pt">Gravação 01 // Navegação na Vitrine, Categorias &amp; Catálogo</h4>
-                        <h4 class="lang-en">Recording 01 // Storefront, Categories &amp; Catalog Flow</h4>
-                        <p class="lang-pt">Demonstração real de performance a 60fps percorrendo seções dinâmicas, filtros de departamentos e detalhes de produtos.</p>
-                        <p class="lang-en">Real 60fps capture navigating dynamic home sections, department filters, and product details.</p>
+                    <div class="media-caption">
+                        <h4 class="lang-pt">Vídeo 01 // Navegação na Vitrine, Departamentos &amp; Produto</h4>
+                        <h4 class="lang-en">Video 01 // Storefront, Departments &amp; Product Details</h4>
+                        <p class="lang-pt">Fluidez nativa a 60fps percorrendo vitrine dinâmica, filtros por categoria/subcategoria e galeria de produto.</p>
+                        <p class="lang-en">60fps native navigation across dynamic home sections, category/subcategory filters, and product galleries.</p>
                     </div>
                 </div>
 
-                <div class="noir-card screen-card">
-                    <div class="screen-media-box">
+                <div class="emerald-card media-card">
+                    <div class="phone-viewport">
                         <video controls muted playsinline preload="metadata" poster="assets/images/Image_6zs5hv6zs5hv6zs5%20(2).jpg">
                             <source src="assets/videos/Screen_recording_20260829_225636.webm" type="video/webm">
                         </video>
                     </div>
-                    <div class="screen-caption">
-                        <h4 class="lang-pt">Gravação 02 // Carrinho, Checkout &amp; Gestão de Conta</h4>
-                        <h4 class="lang-en">Recording 02 // Shopping Cart, Checkout &amp; Account UX</h4>
-                        <p class="lang-pt">Experiência de compra ponta a ponta com validação de formulários, seleção de endereço/frete e acompanhamento de pedido.</p>
-                        <p class="lang-en">End-to-end checkout experience featuring form validation, address/shipping selection, and order tracking.</p>
+                    <div class="media-caption">
+                        <h4 class="lang-pt">Vídeo 02 // Carrinho, Endereço, Checkout &amp; Pedidos</h4>
+                        <h4 class="lang-en">Video 02 // Cart, Address, Checkout &amp; Order Tracking</h4>
+                        <p class="lang-pt">Fluxo completo de compra com validação de campos, cálculo de frete/desconto e acompanhamento de pedido.</p>
+                        <p class="lang-en">End-to-end purchase flow featuring input validation, shipping/discount calculation, and order tracking.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =========================================================
-             SEÇÃO 03: ARQUITETURA ANDROID & QUALIDADE DE ENGENHARIA
+             03 // BLUEPRINT DE ENGENHARIA ANDROID (6 PILARES)
              ========================================================= -->
-        <section id="architecture" class="arch-section">
-            <div class="section-head">
+        <section id="architecture" class="emerald-section">
+            <div class="sec-header">
                 <div>
-                    <span class="section-index">03 // Clean Architecture &amp; UDF</span>
-                    <h2 class="section-h2 lang-pt">Engenharia Android Nativa de Produção</h2>
-                    <h2 class="section-h2 lang-en">Production-Grade Native Android Engineering</h2>
+                    <span class="sec-kicker">03 // Clean Architecture Blueprint</span>
+                    <h2 class="sec-h2 lang-pt">Arquitetura Nativa Pronta para Escala</h2>
+                    <h2 class="sec-h2 lang-en">Scalable Native Android Architecture</h2>
                 </div>
-                <p class="section-desc lang-pt">
-                    Projetado com separação estrita de responsabilidades, testabilidade unitária e resiliência a oscilações de rede móvel.
+                <p class="sec-lead lang-pt">
+                    Construído sob Unidirectional Data Flow (UDF), injeção de dependências com Hilt e segurança fail-closed.
                 </p>
-                <p class="section-desc lang-en">
-                    Engineered with strict separation of concerns, unit testability, and resilience against mobile network fluctuations.
+                <p class="sec-lead lang-en">
+                    Built on Unidirectional Data Flow (UDF), Dagger Hilt dependency injection, and fail-closed security.
                 </p>
             </div>
 
-            <div class="bento-features">
-                <div class="noir-card feature-cell">
-                    <h3 class="lang-pt">100% Jetpack Compose &amp; M3</h3>
-                    <h3 class="lang-en">100% Jetpack Compose &amp; M3</h3>
-                    <p class="lang-pt">Zero XML layouts. Componentes modulares reutilizáveis, suporte completo a Light/Dark Theme e continuidade visual desde a Splash Screen nativa.</p>
-                    <p class="lang-en">Zero XML views. Reusable modular composables, full Light/Dark theme support, and smooth continuity from the native Android Splash Screen.</p>
+            <div class="blueprint-grid">
+                <div class="emerald-card blueprint-cell">
+                    <span class="bp-num">01 // UI LAYER</span>
+                    <h3 class="lang-pt">100% Jetpack Compose</h3>
+                    <h3 class="lang-en">100% Jetpack Compose</h3>
+                    <p class="lang-pt">Zero XML. Estados imutáveis via <code>StateFlow</code>, componentes desacoplados e transição contínua da Splash Screen ao catálogo.</p>
+                    <p class="lang-en">Zero XML views. Immutable <code>StateFlow</code> UI states, decoupled composables, and seamless Splash-to-Home continuity.</p>
                 </div>
 
-                <div class="noir-card feature-cell">
+                <div class="emerald-card blueprint-cell">
+                    <span class="bp-num">02 // PERSISTENCE</span>
                     <h3 class="lang-pt">Room Offline-First &amp; ETag</h3>
                     <h3 class="lang-en">Room Offline-First &amp; ETag</h3>
-                    <p class="lang-pt">Persistência local em <code>Room Database</code> atuando como fonte única da verdade com cache condicional HTTP <code>ETag</code> e aviso transparente de origem dos dados.</p>
-                    <p class="lang-en">Local <code>Room Database</code> acting as Single Source of Truth paired with conditional HTTP <code>ETag</code> validation and explicit data-origin indicators.</p>
+                    <p class="lang-pt">Banco local <code>Room</code> como fonte única da verdade, validação condicional HTTP <code>ETag</code> e banner transparente de estado offline.</p>
+                    <p class="lang-en">Local <code>Room</code> Single Source of Truth, conditional HTTP <code>ETag</code> caching, and explicit offline/sample state transparency.</p>
                 </div>
 
-                <div class="noir-card feature-cell">
+                <div class="emerald-card blueprint-cell">
+                    <span class="bp-num">03 // ROUTING</span>
                     <h3 class="lang-pt">Type-Safe Navigation</h3>
                     <h3 class="lang-en">Type-Safe Navigation</h3>
-                    <p class="lang-pt">Roteamento fortemente tipado com <code>Navigation Compose</code> + <code>kotlinx.serialization</code> e regras ProGuard/R8 blindadas para builds release.</p>
-                    <p class="lang-en">Strongly-typed routing powered by <code>Navigation Compose</code> + <code>kotlinx.serialization</code> with R8-hardened ProGuard rules.</p>
+                    <p class="lang-pt">Rotas serializáveis com <code>kotlinx.serialization</code> eliminando argumentos em strings frágeis e protegidas por regras R8/ProGuard.</p>
+                    <p class="lang-en">Serializable routes via <code>kotlinx.serialization</code> eliminating fragile string bundles, fully hardened with R8/ProGuard rules.</p>
                 </div>
 
-                <div class="noir-card feature-cell">
-                    <h3 class="lang-pt">Checkout Seguro &amp; Máscaras BR</h3>
-                    <h3 class="lang-en">Safe Checkout &amp; Validators</h3>
-                    <p class="lang-pt">Validação mod-11 de CPF/CNPJ, autopreenchimento de endereço via CEP, aplicação de cupons (<code>BEMVINDO10</code>) e simulação Sandbox PIX/Cartão.</p>
-                    <p class="lang-en">CPF/CNPJ mod-11 validation, automated ZIP (CEP) address lookup, promo coupon engine (<code>BEMVINDO10</code>), and safe PIX/Card Sandbox simulation.</p>
+                <div class="emerald-card blueprint-cell">
+                    <span class="bp-num">04 // CHECKOUT</span>
+                    <h3 class="lang-pt">Validação BR &amp; Sandbox</h3>
+                    <h3 class="lang-en">Validators &amp; Safe Sandbox</h3>
+                    <p class="lang-pt">Validação mod-11 de CPF/CNPJ, busca automática de CEP, cupom (<code>BEMVINDO10</code>) e simulação segura de PIX e Cartão tokenizado.</p>
+                    <p class="lang-en">CPF/CNPJ mod-11 checks, automatic ZIP (CEP) lookup, promo coupons (<code>BEMVINDO10</code>), and safe PIX/Card Sandbox simulation.</p>
                 </div>
 
-                <div class="noir-card feature-cell">
-                    <h3 class="lang-pt">Segurança Keystore &amp; HTTPS</h3>
-                    <h3 class="lang-en">Keystore &amp; HTTPS Security</h3>
-                    <p class="lang-pt">Sessão criptografada via Android Keystore (<code>AES-GCM</code>), exclusão de dados sensíveis em backups de nuvem e bloqueio de tráfego HTTP cleartext.</p>
-                    <p class="lang-en">Android Keystore (<code>AES-GCM</code>) encrypted sessions, cloud-backup exclusion rules, and strict <code>cleartextTrafficPermitted="false"</code> enforcement.</p>
+                <div class="emerald-card blueprint-cell">
+                    <span class="bp-num">05 // SECURITY</span>
+                    <h3 class="lang-pt">Keystore AES-GCM &amp; HTTPS</h3>
+                    <h3 class="lang-en">Keystore AES-GCM &amp; HTTPS</h3>
+                    <p class="lang-pt">Sessão criptografada via hardware Android Keystore, exclusão em backups de nuvem e bloqueio estrito de tráfego HTTP cleartext.</p>
+                    <p class="lang-en">Hardware-backed Android Keystore session encryption, cloud-backup exclusion rules, and strict HTTPS-only enforcement.</p>
                 </div>
 
-                <div class="noir-card feature-cell">
-                    <h3 class="lang-pt">Visão Multi-Vertical Pilgrim</h3>
-                    <h3 class="lang-en">Pilgrim Multi-Vertical Vision</h3>
-                    <p class="lang-pt">Base modular do sistema <strong>Pilgrim</strong> concebida para alimentar o <em>App Estúdio</em> atual e o futuro <em>Web Estúdio</em> (e-commerce, portais de notícias, blogs e catálogos).</p>
-                    <p class="lang-en">Modular foundation of the <strong>Pilgrim</strong> platform designed to power today's <em>App Studio</em> and the upcoming <em>Web Studio</em> across commerce and media verticals.</p>
+                <div class="emerald-card blueprint-cell">
+                    <span class="bp-num">06 // PLATFORM</span>
+                    <h3 class="lang-pt">Ecossistema Pilgrim</h3>
+                    <h3 class="lang-en">Pilgrim Studio Vision</h3>
+                    <p class="lang-pt">Arquitetura modular concebida para integrar o <strong>App Estúdio</strong> atual e o futuro <strong>Web Estúdio</strong> em múltiplas verticais digitais.</p>
+                    <p class="lang-en">Modular foundation engineered to unify today's <strong>App Studio</strong> with the upcoming <strong>Web Studio</strong> across digital verticals.</p>
                 </div>
             </div>
         </section>
 
         <!-- =========================================================
-             SEÇÃO 04: GUIAS DE DOCUMENTAÇÃO BILÍNGUES
+             04 // DOCUMENTAÇÃO TÉCNICA BILÍNGUE
              ========================================================= -->
-        <section id="docs" class="arch-section" style="padding-bottom: 24px;">
-            <div class="section-head">
+        <section id="docs" class="emerald-section" style="padding-bottom: 20px;">
+            <div class="sec-header">
                 <div>
-                    <span class="section-index">04 // Bilingual Documentation</span>
-                    <h2 class="section-h2 lang-pt">Guias Técnicos no Repositório</h2>
-                    <h2 class="section-h2 lang-en">Repository Technical Guides</h2>
+                    <span class="sec-kicker">04 // Technical Documentation</span>
+                    <h2 class="sec-h2 lang-pt">Guias Bilíngues do Repositório</h2>
+                    <h2 class="sec-h2 lang-en">Bilingual Repository Guides</h2>
                 </div>
-                <p class="section-desc lang-pt">Documentação completa em Português e Inglês disponível diretamente no repositório GitHub.</p>
-                <p class="section-desc lang-en">Complete documentation in both English and Portuguese available directly in the GitHub repository.</p>
+                <p class="sec-lead lang-pt">Instruções completas em Português e Inglês para compilação, internacionalização e suporte.</p>
+                <p class="sec-lead lang-en">Complete instructions in English and Portuguese covering build setup, i18n, and support.</p>
             </div>
 
-            <div class="docs-grid">
-                <a href="https://github.com/MarcosPALinces/ComposeStore-Kit-Preview/blob/main/INSTALLATION.md" target="_blank" rel="noopener noreferrer" class="noir-card doc-tile">
+            <div class="docs-row-5">
+                <a href="INSTALLATION.md" class="emerald-card doc-card">
                     <div>
-                        <span class="section-index">DOC 01</span>
+                        <span class="doc-lang-tag">DOC 01</span>
                         <h4 class="lang-pt">Instalação</h4>
                         <h4 class="lang-en">Installation</h4>
-                        <p class="lang-pt">Requisitos Android Studio, SDK, JDK e execução.</p>
-                        <p class="lang-en">Android Studio, SDK, JDK setup and first run.</p>
+                        <p class="lang-pt">Android Studio, SDK, JDK e primeira execução.</p>
+                        <p class="lang-en">Android Studio, SDK, JDK, and first build.</p>
                     </div>
-                    <span class="brand-mono">PT-BR / EN ↗</span>
+                    <span class="doc-lang-tag">PT-BR • EN →</span>
                 </a>
 
-                <a href="https://github.com/MarcosPALinces/ComposeStore-Kit-Preview/blob/main/LOCALIZATION.md" target="_blank" rel="noopener noreferrer" class="noir-card doc-tile">
+                <a href="LOCALIZATION.md" class="emerald-card doc-card">
                     <div>
-                        <span class="section-index">DOC 02</span>
+                        <span class="doc-lang-tag">DOC 02</span>
                         <h4 class="lang-pt">Idiomas (i18n)</h4>
                         <h4 class="lang-en">Localization</h4>
-                        <p class="lang-pt">Estrutura de recursos <code>values</code> e novos idiomas.</p>
-                        <p class="lang-en">String resources architecture and adding locales.</p>
+                        <p class="lang-pt">Recursos <code>values/</code> e adição de novos idiomas.</p>
+                        <p class="lang-en">String resources and adding new locales.</p>
                     </div>
-                    <span class="brand-mono">PT-BR / EN ↗</span>
+                    <span class="doc-lang-tag">PT-BR • EN →</span>
                 </a>
 
-                <a href="https://github.com/MarcosPALinces/ComposeStore-Kit-Preview/blob/main/TROUBLESHOOTING.md" target="_blank" rel="noopener noreferrer" class="noir-card doc-tile">
+                <a href="TROUBLESHOOTING.md" class="emerald-card doc-card">
                     <div>
-                        <span class="section-index">DOC 03</span>
+                        <span class="doc-lang-tag">DOC 03</span>
                         <h4 class="lang-pt">Diagnóstico</h4>
                         <h4 class="lang-en">Troubleshooting</h4>
-                        <p class="lang-pt">Solução rápida para sync Gradle, JDK e builds.</p>
+                        <p class="lang-pt">Resolução rápida de Gradle sync, JDK e R.</p>
                         <p class="lang-en">Quick fixes for Gradle sync, JDK, and builds.</p>
                     </div>
-                    <span class="brand-mono">PT-BR / EN ↗</span>
+                    <span class="doc-lang-tag">PT-BR • EN →</span>
                 </a>
 
-                <a href="https://github.com/MarcosPALinces/ComposeStore-Kit-Preview/blob/main/SUPPORT.md" target="_blank" rel="noopener noreferrer" class="noir-card doc-tile">
+                <a href="SUPPORT.md" class="emerald-card doc-card">
                     <div>
-                        <span class="section-index">DOC 04</span>
+                        <span class="doc-lang-tag">DOC 04</span>
                         <h4 class="lang-pt">Suporte</h4>
                         <h4 class="lang-en">Support Policy</h4>
-                        <p class="lang-pt">Escopo técnico, compatibilidade e atualizações.</p>
+                        <p class="lang-pt">Escopo técnico, compatibilidade e updates.</p>
                         <p class="lang-en">Technical scope, compatibility, and updates.</p>
                     </div>
-                    <span class="brand-mono">PT-BR / EN ↗</span>
+                    <span class="doc-lang-tag">PT-BR • EN →</span>
                 </a>
 
-                <a href="https://github.com/MarcosPALinces/ComposeStore-Kit-Preview/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer" class="noir-card doc-tile">
+                <a href="THIRD_PARTY_NOTICES.md" class="emerald-card doc-card">
                     <div>
-                        <span class="section-index">DOC 05</span>
+                        <span class="doc-lang-tag">DOC 05</span>
                         <h4 class="lang-pt">Licenças</h4>
                         <h4 class="lang-en">Third-Party</h4>
-                        <p class="lang-pt">Avisos de bibliotecas open source AndroidX/Kotlin.</p>
-                        <p class="lang-en">Open-source notices for AndroidX &amp; Kotlin libs.</p>
+                        <p class="lang-pt">Avisos open source AndroidX, Kotlin e Coil.</p>
+                        <p class="lang-en">Open-source notices for AndroidX &amp; Kotlin.</p>
                     </div>
-                    <span class="brand-mono">PT-BR / EN ↗</span>
+                    <span class="doc-lang-tag">PT-BR • EN →</span>
                 </a>
             </div>
         </section>
 
     </main>
 
-    <!-- MODAL LIGHTBOX -->
+    <!-- LIGHTBOX TELA CHEIA -->
     <div id="image-lightbox" class="lightbox-overlay" onclick="closeLightbox(event)" role="dialog" aria-modal="true">
-        <button type="button" class="pill-btn sm pill-btn-white lightbox-close" onclick="closeLightbox(event, true)">
+        <button type="button" class="btn-emerald sm lightbox-close" onclick="closeLightbox(event, true)">
             ✕ ESC
         </button>
         <img id="lightbox-img" class="lightbox-img" src="" alt="Preview">
@@ -1430,6 +1337,9 @@
         <span class="lang-en">PILGRIM — APP STUDIO • POWERED BY <a href="https://marcospalinces.github.io/">LINCES DEV APPLICATIONS STUDIO</a> — © 2026 MARCOS LINCES. ALL RIGHTS RESERVED.</span>
     </footer>
 
+    <!-- =========================================================
+         MOTOR AUTÊNTICO: OCTAEDRO DUAL-CORE ESMERALDA NEON GIROSCÓPICO
+         ========================================================= -->
     <script>
         function setLanguage(lang) {
             if (lang === 'en') {
@@ -1444,7 +1354,7 @@
                               (lang === 'pt' && btn.textContent.includes('PT'));
                 btn.classList.toggle('active', match);
             });
-            try { localStorage.setItem('pilgrim_preview_lang', lang); } catch (_) {}
+            try { localStorage.setItem('pilgrim_studio_lang', lang); } catch (_) {}
         }
 
         function openLightbox(img) {
@@ -1464,90 +1374,159 @@
             }
         }
 
-        // Motor 3D do Octaedro Regular (Iluminação Sutil Direcional, Zero Círculo Visível)
-        (function initOctahedronEngine() {
-            const canvas = document.getElementById('octa-canvas');
+        /*
+         * Motor 3D Exclusivo do Pilgrim — App Estúdio:
+         * - Posição lateral direita com inclinação axial diagonal de 22° (roll Z)
+         * - Octaedro Regular Externo em Esmeralda Neon (#2AE5AF / #009886) + Núcleo Interno Contra-Rotativo
+         * - Física Magnética Giroscópica: a velocidade do cursor injeta torque angular real (spin + tilt)
+         *   e acende filamentos de refração + nodos de diamante nos vértices alinhados ao ponteiro.
+         */
+        (function initEmeraldGyroOctahedron() {
+            const canvas = document.getElementById('emerald-octa-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            const readout = document.getElementById('gyro-readout');
 
-            const W = 440, H = 380;
+            const W = 420, H = 350;
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = W * dpr;
             canvas.height = H * dpr;
             ctx.scale(dpr, dpr);
 
             const cx = W * 0.5, cy = H * 0.5;
+
             const baseVerts = [
-                [ 0,  1,  0], [ 0, -1,  0], [ 1,  0,  0],
-                [ 0,  0,  1], [-1,  0,  0], [ 0,  0, -1]
+                [ 0,  1.06,  0], // 0: Ápice Superior
+                [ 0, -1.06,  0], // 1: Ápice Inferior
+                [ 1,  0,     0], // 2: Leste
+                [ 0,  0,     1], // 3: Frente
+                [-1,  0,     0], // 4: Oeste
+                [ 0,  0,    -1]  // 5: Trás
             ];
+
             const faces = [
                 [0, 3, 2], [0, 4, 3], [0, 5, 4], [0, 2, 5],
                 [1, 2, 3], [1, 3, 4], [1, 4, 5], [1, 5, 2]
             ];
+
             const edges = [
                 [0, 2, 0, 3], [0, 3, 0, 1], [0, 4, 1, 2], [0, 5, 2, 3],
                 [1, 2, 4, 7], [1, 3, 4, 5], [1, 4, 5, 6], [1, 5, 6, 7],
                 [2, 3, 0, 4], [3, 4, 1, 5], [4, 5, 2, 6], [5, 2, 3, 7]
             ];
 
-            let targetNX = 0.22, targetNY = -0.32, curNX = 0.22, curNY = -0.32, hasPointer = false, tick = 0;
+            let angleY = 0.4;
+            let angleX = 0.22;
+            const rollZ = 0.38; // Inclinação diagonal característica de 22° (diferente do portfólio)
+
+            let velY = 0.0045;
+            let velX = 0;
+            let lastPtrX = null;
+            let lastPtrY = null;
+            let cursorLocalX = cx;
+            let cursorLocalY = cy - 40;
+            let cursorInfluence = 0;
+            let frameCount = 0;
 
             window.addEventListener('pointermove', (e) => {
-                hasPointer = true;
                 const rect = canvas.getBoundingClientRect();
-                const centerX = rect.left + rect.width * 0.5;
-                const centerY = rect.top + rect.height * 0.5;
-                targetNX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth * 0.42)));
-                targetNY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight * 0.42)));
+                if (rect.width > 0) {
+                    cursorLocalX = ((e.clientX - rect.left) / rect.width) * W;
+                    cursorLocalY = ((e.clientY - rect.top) / rect.height) * H;
+                }
+                if (lastPtrX !== null) {
+                    const dx = e.clientX - lastPtrX;
+                    const dy = e.clientY - lastPtrY;
+                    // Torque giroscópico magnético proporcional ao movimento do mouse
+                    velY = Math.max(-0.065, Math.min(0.065, velY + dx * 0.00042));
+                    velX = Math.max(-0.045, Math.min(0.045, velX + dy * 0.00028));
+                    cursorInfluence = Math.min(1, cursorInfluence + Math.hypot(dx, dy) * 0.015);
+                }
+                lastPtrX = e.clientX;
+                lastPtrY = e.clientY;
             }, { passive: true });
 
-            function rotate3D(v, rx, ry) {
-                const cosY = Math.cos(ry), sinY = Math.sin(ry);
-                const x1 = v[0] * cosY + v[2] * sinY;
-                const z1 = -v[0] * sinY + v[2] * cosY;
-                const cosX = Math.cos(rx), sinX = Math.sin(rx);
-                return [x1, v[1] * cosX - z1 * sinX, v[1] * sinX + z1 * cosX];
+            function transform3D(v, rx, ry, rz, scaleFactor) {
+                let x = v[0] * scaleFactor, y = v[1] * scaleFactor, z = v[2] * scaleFactor;
+                // Rotação Y (giro orbital)
+                const cy1 = Math.cos(ry), sy1 = Math.sin(ry);
+                const x1 = x * cy1 + z * sy1;
+                const z1 = -x * sy1 + z * cy1;
+                // Inclinação X
+                const cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+                const y2 = y * cx1 - z1 * sx1;
+                const z2 = y * sx1 + z1 * cx1;
+                // Roll diagonal Z (identidade postural distinta)
+                const cz1 = Math.cos(rz), sz1 = Math.sin(rz);
+                const x3 = x1 * cz1 - y2 * sz1;
+                const y3 = x1 * sz1 + y2 * cz1;
+                return [x3, y3, z2];
             }
 
             function normalize(v) {
-                const len = Math.hypot(v[0], v[1], v[2]) || 1;
-                return [v[0] / len, v[1] / len, v[2] / len];
+                const l = Math.hypot(v[0], v[1], v[2]) || 1;
+                return [v[0] / l, v[1] / l, v[2] / l];
             }
 
-            function render() {
-                tick += 0.015;
-                if (!hasPointer) {
-                    targetNX = Math.sin(tick * 0.65) * 0.42;
-                    targetNY = -0.24 + Math.cos(tick * 0.5) * 0.28;
+            function animate() {
+                frameCount++;
+
+                // Amortecimento suave mantendo rotação contínua elegante em repouso
+                angleY += velY;
+                angleX = Math.max(-0.52, Math.min(0.58, angleX + velX));
+                velY += (0.0045 - velY) * 0.035;
+                velX *= 0.92;
+                cursorInfluence *= 0.95;
+
+                if (readout && frameCount % 5 === 0) {
+                    const deg = (((angleY * 180 / Math.PI) % 360) + 360) % 360;
+                    readout.textContent = `GYRO ${deg.toFixed(0).padStart(3, '0')}° // 22° TILT`;
                 }
-                curNX += (targetNX - curNX) * 0.07;
-                curNY += (targetNY - curNY) * 0.07;
 
                 ctx.clearRect(0, 0, W, H);
 
-                const centerAura = ctx.createRadialGradient(cx + curNX * 8, cy + curNY * 8, 6, cx, cy, 142);
-                centerAura.addColorStop(0, 'rgba(255, 255, 255, 0.075)');
-                centerAura.addColorStop(0.52, 'rgba(255, 255, 255, 0.02)');
-                centerAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = centerAura;
+                // Anel orbital elíptico técnico ultra-sutil ao redor do cristal
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(rollZ);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 146, 44, 0, 0, Math.PI * 2);
+                ctx.setLineDash([2, 6]);
+                ctx.strokeStyle = `rgba(42, 229, 175, ${(0.12 + cursorInfluence * 0.14).toFixed(3)})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+
+                // Aura interna esmeralda estritamente centralizada no núcleo (zero círculo seguindo o mouse, zero corte)
+                const coreGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 132);
+                coreGlow.addColorStop(0, `rgba(42, 229, 175, ${(0.16 + cursorInfluence * 0.10).toFixed(3)})`);
+                coreGlow.addColorStop(0.45, 'rgba(0, 152, 134, 0.045)');
+                coreGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = coreGlow;
                 ctx.fillRect(0, 0, W, H);
 
-                const rotY = -0.54 + curNX * 0.15;
-                const rotX = 0.27 + curNY * 0.12;
-                const radius = 124, camDist = 4.7;
+                const radius = 114;
+                const camDist = 4.6;
 
-                const pts3 = baseVerts.map(v => rotate3D(v, rotX, rotY));
-                const pts2 = pts3.map(p => {
-                    const pScale = camDist / (camDist - p[2]);
-                    return [cx + p[0] * radius * pScale, cy - p[1] * radius * pScale];
-                });
+                // 1. Vértices do Octaedro Externo e do Núcleo Contra-Rotativo Interno
+                const outer3D = baseVerts.map(v => transform3D(v, angleX, angleY, rollZ, 1.0));
+                const inner3D = baseVerts.map(v => transform3D(v, -angleX * 0.7, -angleY * 1.6, -rollZ * 0.5, 0.36));
 
-                const L = normalize([curNX * 1.2, -curNY * 1.2, 0.72]);
-                const Hvec = normalize([L[0], L[1], L[2] + 1]);
+                const project = (p) => {
+                    const s = camDist / (camDist - p[2]);
+                    return [cx + p[0] * radius * s, cy - p[1] * radius * s];
+                };
+
+                const outer2D = outer3D.map(project);
+                const inner2D = inner3D.map(project);
+
+                // Direção de energia esmeralda orientada pelo ponteiro
+                const dirX = Math.max(-1, Math.min(1, (cursorLocalX - cx) / 180));
+                const dirY = Math.max(-1, Math.min(1, (cursorLocalY - cy) / 160));
+                const L = normalize([dirX * 1.1, -dirY * 1.1, 0.78]);
 
                 const faceInfos = faces.map((f) => {
-                    const A = pts3[f[0]], B = pts3[f[1]], C = pts3[f[2]];
+                    const A = outer3D[f[0]], B = outer3D[f[1]], C = outer3D[f[2]];
                     const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
                     const vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
                     const N = normalize([uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]);
@@ -1555,81 +1534,116 @@
                     const centY = (A[1] + B[1] + C[1]) / 3;
                     const centZ = (A[2] + B[2] + C[2]) / 3;
                     const isFront = (N[0] * (-centX) + N[1] * (-centY) + N[2] * (camDist - centZ)) > 0;
-                    const diffuse = Math.max(0, N[0] * L[0] + N[1] * L[1] + N[2] * L[2]);
-                    const specular = Math.pow(Math.max(0, N[0] * Hvec[0] + N[1] * Hvec[1] + N[2] * Hvec[2]), 16);
-                    return { f, N, isFront, diffuse, specular, centZ };
+                    const hit = Math.max(0, N[0] * L[0] + N[1] * L[1] + N[2] * L[2]);
+                    return { f, N, isFront, hit, centZ };
                 });
 
+                // 2. Arestas traseiras tracejadas em verde-petróleo
                 ctx.save();
-                ctx.setLineDash([3.5, 4.5]);
-                for (let i = 0; i < edges.length; i++) {
-                    const [u, v, f1, f2] = edges[i];
+                ctx.setLineDash([3, 4.5]);
+                edges.forEach(([u, v, f1, f2]) => {
                     if (!faceInfos[f1].isFront && !faceInfos[f2].isFront) {
                         ctx.beginPath();
-                        ctx.moveTo(pts2[u][0], pts2[u][1]);
-                        ctx.lineTo(pts2[v][0], pts2[v][1]);
-                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.19)';
-                        ctx.lineWidth = 1.05;
+                        ctx.moveTo(outer2D[u][0], outer2D[u][1]);
+                        ctx.lineTo(outer2D[v][0], outer2D[v][1]);
+                        ctx.strokeStyle = 'rgba(42, 229, 175, 0.22)';
+                        ctx.lineWidth = 1;
                         ctx.stroke();
                     }
-                }
+                });
                 ctx.restore();
 
+                // 3. Filamentos de refração conectando os 6 vértices externos ao núcleo contra-rotativo
+                for (let i = 0; i < 6; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(outer2D[i][0], outer2D[i][1]);
+                    ctx.lineTo(inner2D[i][0], inner2D[i][1]);
+                    ctx.strokeStyle = `rgba(42, 229, 175, ${(0.11 + cursorInfluence * 0.14).toFixed(3)})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.stroke();
+                }
+
+                // 4. Desenha o Núcleo Interno Esmeralda Contra-Rotativo
+                edges.forEach(([u, v]) => {
+                    ctx.beginPath();
+                    ctx.moveTo(inner2D[u][0], inner2D[u][1]);
+                    ctx.lineTo(inner2D[v][0], inner2D[v][1]);
+                    ctx.strokeStyle = `rgba(110, 231, 183, ${(0.48 + cursorInfluence * 0.35).toFixed(3)})`;
+                    ctx.lineWidth = 1.05;
+                    ctx.stroke();
+                });
+
+                // 5. Facetas Frontais Translúcidas em Cristal Esmeralda-Obsidiana
                 faceInfos
-                    .filter(info => info.isFront)
+                    .filter(d => d.isFront)
                     .sort((a, b) => a.centZ - b.centZ)
-                    .forEach(info => {
-                        const p0 = pts2[info.f[0]], p1 = pts2[info.f[1]], p2 = pts2[info.f[2]];
+                    .forEach(d => {
+                        const p0 = outer2D[d.f[0]], p1 = outer2D[d.f[1]], p2 = outer2D[d.f[2]];
                         ctx.beginPath();
                         ctx.moveTo(p0[0], p0[1]);
                         ctx.lineTo(p1[0], p1[1]);
                         ctx.lineTo(p2[0], p2[1]);
                         ctx.closePath();
-                        const sheen = Math.min(0.21, 0.012 + info.diffuse * 0.115 + info.specular * 0.085);
-                        ctx.fillStyle = `rgba(255, 255, 255, ${sheen.toFixed(3)})`;
+                        const alpha = 0.025 + d.hit * (0.14 + cursorInfluence * 0.08);
+                        ctx.fillStyle = `rgba(42, 229, 175, ${alpha.toFixed(3)})`;
                         ctx.fill();
                     });
 
-                for (let i = 0; i < edges.length; i++) {
-                    const [u, v, f1, f2] = edges[i];
-                    const info1 = faceInfos[f1], info2 = faceInfos[f2];
-                    if (info1.isFront || info2.isFront) {
-                        const edgeNormal = normalize([
-                            info1.N[0] + info2.N[0],
-                            info1.N[1] + info2.N[1],
-                            info1.N[2] + info2.N[2]
-                        ]);
-                        const hit = Math.max(0, edgeNormal[0] * L[0] + edgeNormal[1] * L[1] + edgeNormal[2] * L[2]);
-                        const strokeAlpha = 0.26 + Math.pow(hit, 0.85) * 0.70;
+                // 6. Arestas Frontais com Laser Rim-Light Esmeralda Neon (#2AE5AF)
+                edges.forEach(([u, v, f1, f2]) => {
+                    const d1 = faceInfos[f1], d2 = faceInfos[f2];
+                    if (d1.isFront || d2.isFront) {
+                        const en = normalize([d1.N[0] + d2.N[0], d1.N[1] + d2.N[1], d1.N[2] + d2.N[2]]);
+                        const hit = Math.max(0, en[0] * L[0] + en[1] * L[1] + en[2] * L[2]);
+                        const alpha = 0.32 + Math.pow(hit, 0.8) * 0.66;
 
                         ctx.save();
                         ctx.beginPath();
-                        ctx.moveTo(pts2[u][0], pts2[u][1]);
-                        ctx.lineTo(pts2[v][0], pts2[v][1]);
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${strokeAlpha.toFixed(3)})`;
-                        ctx.lineWidth = 1.2 + hit * 0.8;
-                        if (hit > 0.18) {
-                            ctx.shadowColor = 'rgba(255, 255, 255, 0.72)';
-                            ctx.shadowBlur = hit * 10;
+                        ctx.moveTo(outer2D[u][0], outer2D[u][1]);
+                        ctx.lineTo(outer2D[v][0], outer2D[v][1]);
+                        ctx.strokeStyle = `rgba(42, 229, 175, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = 1.25 + hit * 0.95;
+                        if (hit > 0.15) {
+                            ctx.shadowColor = '#2AE5AF';
+                            ctx.shadowBlur = 6 + hit * 12;
                         }
                         ctx.stroke();
                         ctx.restore();
                     }
+                });
+
+                // 7. Micro-Diamantes de Telemetria nos 6 Vértices (acendem quando próximos à direção do cursor)
+                for (let i = 0; i < 6; i++) {
+                    const vx = outer2D[i][0], vy = outer2D[i][1];
+                    const distToCursor = Math.hypot(vx - cursorLocalX, vy - cursorLocalY);
+                    const prox = Math.max(0, 1 - distToCursor / 170);
+                    const r = 2.4 + prox * 2.2;
+
+                    ctx.save();
+                    ctx.translate(vx, vy);
+                    ctx.rotate(Math.PI / 4);
+                    ctx.fillStyle = prox > 0.35 ? '#FFFFFF' : '#2AE5AF';
+                    if (prox > 0.2) {
+                        ctx.shadowColor = '#2AE5AF';
+                        ctx.shadowBlur = 10;
+                    }
+                    ctx.fillRect(-r * 0.5, -r * 0.5, r, r);
+                    ctx.restore();
                 }
 
-                requestAnimationFrame(render);
+                requestAnimationFrame(animate);
             }
 
-            requestAnimationFrame(render);
+            requestAnimationFrame(animate);
         })();
 
         window.addEventListener('DOMContentLoaded', () => {
             try {
-                const saved = localStorage.getItem('pilgrim_preview_lang');
+                const saved = localStorage.getItem('pilgrim_studio_lang');
                 if (saved === 'en') setLanguage('en');
             } catch (_) {}
 
-            document.querySelectorAll('.screen-media-box img').forEach(img => {
+            document.querySelectorAll('.phone-viewport img').forEach(img => {
                 img.addEventListener('click', () => openLightbox(img));
             });
 

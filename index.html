@@ -174,6 +174,7 @@
             padding: 5px 10px;
             border-radius: 8px;
             cursor: pointer;
+            white-space: nowrap;
             transition: all 0.18s ease;
         }
 
@@ -833,9 +834,28 @@
         }
 
         @media (max-width: 680px) {
-            .header-outer { padding: 0 12px; }
-            .capsule-nav { padding: 0 12px; height: 54px; }
+            .header-outer { padding: 0 10px; top: 8px; }
+            .capsule-nav { padding: 0 10px 0 12px; height: 52px; gap: 8px; }
+            .brand-name { font-size: 0.84rem; }
+            .brand-icon { width: 24px; height: 24px; }
+            .lang-btn { padding: 4px 7px; font-size: 0.64rem; }
+            .btn-emerald.sm { height: 32px; padding: 0 10px; font-size: 0.72rem; }
             .hero-wrap, .content-wrap { padding-left: 16px; padding-right: 16px; }
+            .product-badge-bar { max-width: 100%; flex-wrap: wrap; }
+            .badge-mono-text { font-size: 0.64rem; }
+            .hero-title { font-size: clamp(2rem, 9.5vw, 2.8rem); }
+            .hero-cta-dock { flex-direction: column; align-items: stretch; }
+            .hero-cta-dock a {
+                width: 100%;
+                white-space: normal;
+                text-align: center;
+                height: auto;
+                min-height: 44px;
+                padding: 10px 16px;
+            }
+            .reactor-bay { min-height: 300px; padding: 20px 22px; }
+            .reactor-canvas-box { min-height: 220px; }
+            .reactor-hud-top, .reactor-hud-bottom { font-size: 0.58rem; gap: 6px; flex-wrap: wrap; }
             .hero-metrics-row,
             .dock-grid-4,
             .media-grid-2,
@@ -845,6 +865,10 @@
             }
             .phone-viewport { height: 320px; }
             .hide-xs { display: none; }
+        }
+
+        @media (max-width: 440px) {
+            .brand-name span:not(.emerald) { display: none; }
         }
     </style>
 </head>
